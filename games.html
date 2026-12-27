@@ -237,6 +237,15 @@ var GAMES = [
     desc:{zh:"听音辨音程，挑战你的耳朵",ja:"音を聴いて音程を当てる耳のチャレンジ",en:"Identify intervals by ear"}
   },
   {
+    id:"quest",
+    category:"training",
+    entry:"quest.html",
+    status:"live",
+    thumbImg:"quest-v08/hero.webp",
+    title:{zh:"贝斯冒险",ja:"ベーシストクエスト",en:"Bassist Quest"},
+    desc:{zh:"从认识贝斯开始，挑战30级课程和听音游戏",ja:"ベース入門から全30レベルと耳トレに挑戦",en:"30 levels and ear training · Lessons in Japanese and Chinese"}
+  },
+  {
     id:"hearing",
     category:"training",
     status:"coming",
@@ -360,7 +369,7 @@ function renderGameCard(game, lang){
   var tag = isLive ? "a" : "div";
   var overlay = isLive ? "" :
     '<div class="coming-overlay"><span>' + (game.teaser ? 'Coming Soon' : I18N[lang].coming) + '</span></div>';
-  return '<' + tag + ' class="' + cls + '"' + (isLive ? ' href="' + game.entry + '"' : '') + '>' +
+  return '<' + tag + ' class="' + cls + '"' + (isLive ? ' href="' + (game.id === "quest" ? game.entry + "?lang=" + lang : game.entry) + '"' : '') + '>' +
            '<span class="badge">' + badge + '</span>' +
            '<div class="thumb">' +
              '<img src="' + game.thumbImg + '" alt="' + t + '">' +
