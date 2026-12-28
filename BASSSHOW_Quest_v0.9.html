@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>ベーシストクエスト | BASS SHOW v0.9</title>
+<style>
+:root{--bg:#0b0b0e;--panel:#15151b;--line:#2b2c34;--muted:#a2a4b4;--text:#f5f4f7;--accent:#ff653c;--gold:#ffbf53;--green:#3bd7a1;--red:#ff7380;--radius:20px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#30201b 0%,var(--bg) 35%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP","Microsoft YaHei",sans-serif;line-height:1.5}button,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.6;cursor:default}button,select{touch-action:manipulation}main{max-width:780px;margin:auto;padding:20px 16px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 16px;margin-bottom:20px}.brand{font-size:16px;font-weight:950;letter-spacing:2.5px;color:var(--accent)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.8px;font-weight:600}.lang{display:flex;gap:3px;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--panel)}.lang button{border:0;background:none;border-radius:8px;padding:7px 8px;font-size:11px;font-weight:700}.lang .selected{color:var(--text);background:#38343b}.hero{padding:10px 4px 22px}.kicker{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(32px,8vw,58px);line-height:.99;margin:12px 0 16px;font-weight:950;letter-spacing:-2px}.hero p{color:var(--muted);margin:0;font-size:15px}.hero .sub{color:var(--text);font-size:17px;font-weight:750;margin:7px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}.title{font-size:16px;margin:0 0 10px;font-weight:850}.tiny{font-size:12px;color:var(--muted)}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}.options:last-child{margin-bottom:0}.option{border:1px solid var(--line);background:#1b1b22;padding:12px;border-radius:12px;text-align:left;min-height:64px}.option strong{display:block;font-size:15px}.option small{display:block;color:var(--muted);font-size:11px}.option.active{border-color:var(--accent);background:#32221f;box-shadow:0 0 0 1px var(--accent) inset}.buttons{display:grid;gap:9px}.cta{border:0;border-radius:14px;padding:14px 18px;background:var(--accent);color:#150b07;font-weight:900;font-size:15px;min-height:50px}.cta.alt{background:#24242d;color:var(--text);border:1px solid #383943}.cta.daily{background:#2b2620;color:var(--gold);border:1px solid #554332}.buttons .cta{text-align:center}.hero-demo{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:20px}.demo-cell{border-radius:10px;background:#25232b;padding:9px;text-align:center;color:var(--muted);font-size:12px;border:1px solid #38353c}.demo-cell b{display:block;font-size:23px;color:var(--text)}.demo-cell.target{color:#0b0b0e;background:var(--gold);border-color:var(--gold)}.demo-cell.target b{color:#0b0b0e}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#1b1b22;border:1px solid var(--line);border-radius:13px;padding:12px}.metric small{color:var(--muted);font-size:11px}.metric b{font-size:26px;display:block;font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.5px}.metric .minor{font-size:17px}.progress{height:8px;background:#282832;border-radius:99px;overflow:hidden;margin:10px 0 16px}.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .18s}.play-top{display:grid;grid-template-columns:1.1fr .8fr .9fr 1fr;gap:7px}.play-top .metric{padding:9px;min-width:0}.play-top .metric b{font-size:clamp(19px,5vw,28px)}.question{text-align:center;padding:17px 12px 19px}.question span{color:var(--muted);font-size:12px}.chord{font-size:clamp(44px,11vw,68px);font-weight:950;letter-spacing:-2px;line-height:1.12;margin:6px 0;color:var(--gold)}.ask{font-size:21px;font-weight:850;color:var(--text);margin:5px 0}.ask em{font-style:normal;color:var(--accent)}.fret-title{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 10px}.board{--cols:6;display:grid;grid-template-columns:25px repeat(var(--cols),minmax(0,1fr));gap:3px;align-items:center;background:#1c1b1f;padding:7px 6px 9px;border-radius:13px;border:1px solid #434047;overflow:hidden}.boardnum{text-align:center;color:var(--muted);font-size:11px;font-weight:750;height:23px;display:grid;place-items:center}.boardnum.mark{color:var(--gold)}.stringlabel{font-size:13px;font-weight:800;text-align:center;color:var(--gold)}.position{position:relative;height:clamp(43px,12vw,55px);min-width:0;border:1px solid #4b4041;background:linear-gradient(#2a2225,#241c20);border-radius:7px;font-size:16px;font-weight:850;isolation:isolate;display:grid;place-items:center;padding:0}.position::before{content:"";position:absolute;height:var(--wire,2px);background:#9c8a82;opacity:.46;left:0;right:0;top:50%;z-index:-1}.position .dot{width:8px;height:8px;border-radius:50%;background:#8e7771;opacity:.8}.position.open{background:#393039;border-left:3px solid #b6a4a0}.position.correct,.position.solution{background:#163f35;border-color:var(--green);color:var(--green);opacity:1}.position.wrong{background:#3d222b;border-color:var(--red);color:var(--red);opacity:1}.position:not(:disabled):active{transform:scale(.95);border-color:var(--accent)}.feedback{min-height:68px;padding:10px 1px 0}.feedback b{display:block;font-size:15px}.feedback p{margin:2px 0;font-size:13px;color:var(--muted)}.ok{color:var(--green)}.error{color:var(--red)}.plain{border:1px solid var(--line);background:none;border-radius:11px;padding:11px 12px;font-weight:700;font-size:13px;text-align:center;min-height:42px}.play-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.result-hero{text-align:center;padding:20px 16px;background:radial-gradient(ellipse at 50% 0%,#503021 0%,#19191f 75%)}.score-big{font-size:clamp(55px,15vw,86px);letter-spacing:-4px;line-height:1;font-weight:950;color:var(--gold);margin:8px 0 12px}.rank{font-weight:850;font-size:16px;color:var(--accent)}.history{display:grid;gap:7px}.entry{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.entry:last-child{border-bottom:0}.entry span{color:var(--muted)}.tag{color:var(--accent);font-weight:850;font-size:10px;letter-spacing:.8px}.section-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-row a{color:var(--accent);font-size:13px}.howto{margin:4px 0;color:var(--muted);font-size:13px}.howto summary{cursor:pointer;font-weight:750;padding:8px 0;color:var(--text)}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:18px}.divider{height:1px;background:var(--line);margin:12px 0}.status{min-height:20px;text-align:center;color:var(--muted);font-size:12px;margin-top:9px}[hidden]{display:none!important}#result .cta{width:100%}#result .grid2{margin-top:14px}@media(min-width:650px){main{padding-top:28px}.hero{padding-top:14px}.hero h1{max-width:640px}.board{padding:10px;gap:5px}.play-top .metric{padding:12px}.hero-demo{max-width:560px}.start-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}}@media(max-width:355px){main{padding-left:10px;padding-right:10px}.panel{padding:11px}.play-top{gap:4px}.play-top .metric{padding:8px 5px}.board{padding:6px 3px;gap:2px}.lang button{padding:6px}.position{height:43px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.hero h1{font-style:italic;margin:8px 0}.hero-demo{margin-top:10px}.hero{padding-bottom:14px}.week{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:9px;color:#ddd}#days,.tracks{display:flex;gap:5px}#days span{display:grid;place-items:center;width:23px;height:28px;background:#26262c;border-radius:6px;font-size:11px}#days span:last-child{outline:1px solid #ff653c}#days .hit{background:#ff653c;color:black}.tracks button{flex:1;text-align:center;padding:7px;min-height:46px;font-size:14px;font-weight:750}.panel p{margin-bottom:0}.question{padding:10px}.question>span:last-child{display:none}.position.solution{font-size:14px}#desc{min-height:20px} 
+header .brand{display:flex;align-items:center;gap:10px}.brand img{width:39px;height:39px;object-fit:contain;border-radius:8px}.brand span{color:var(--text)}.coursebar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}.coursebar>b{margin-right:auto}.coursebar button{background:var(--panel)}.coursebar button:hover,.lesson:hover{border-color:var(--accent)}.classHero{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#20191c}.classHero h1{margin:5px 0;font-size:clamp(23px,5vw,43px);line-height:1.15}.classHero img,.heroCover{width:clamp(75px,21vw,142px);border-radius:14px}.heroCover{float:right;margin-left:8px}.classHero p{margin:5px 0 0;font-weight:800;color:var(--gold)}.coursegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:9px}.lesson{display:flex;align-items:center;gap:11px;min-height:80px;padding:10px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:13px;text-align:left}.lesson img{width:54px;height:54px;object-fit:cover;border-radius:9px}.lesson strong,.lesson small{display:block}.lesson small{font-weight:850;color:var(--gold)}.bassPic{float:right;width:55px;height:55px;object-fit:contain}.reading{line-height:1.75}.chapterResult{font-size:24px;color:var(--gold)}.answers{display:grid;gap:8px;margin:12px 0}.answers .cta{text-align:left}.answers .answerRight{border-color:var(--green);opacity:1}.answers .answerWrong{border-color:var(--red);opacity:1}#course .cta{margin:4px 4px 4px 0}.chartwrap{overflow:auto;margin:10px 0}.chordchart{border-collapse:collapse;width:100%;min-width:438px;text-align:center;font-size:13px}.chordchart td,.chordchart th{border:1px solid var(--line);padding:5px}.chordchart .root{background:var(--accent);color:#160700;font-weight:850}.chordchart .tone{background:#244338;color:#c9f8e8}select{background:var(--panel);border:1px solid var(--line);padding:6px;border-radius:6px}
+
+.lessonNumber{display:grid;place-items:center;width:54px;height:54px;flex:none;border:1px solid var(--line);border-radius:10px;color:var(--gold);background:#251d1b;font-weight:850;font-size:20px}
+.lessonDiagram{margin:17px 0;padding:12px;background:#111016;border:1px solid var(--line);border-radius:13px}
+.lessonDiagram figcaption{font-weight:800;color:#f7f0da;font-size:14px;margin:0 0 10px}
+.diagramScroll{overflow-x:auto}.lessonTable{border-spacing:3px;width:100%;min-width:max-content;text-align:center;font-size:clamp(11px,2.8vw,15px)}
+.lessonTable th{font-weight:650;color:var(--muted);padding:4px;white-space:nowrap}.lessonTable td{min-width:23px;padding:7px 4px;background:#26242d;border-radius:5px;color:#fff}
+.lessonTable .marked{background:#543123;color:#fff;border:1px solid var(--accent);font-weight:850}
+.diagramExtra{margin:9px 2px 0;color:var(--gold);font-size:13px}
+.theme0{--t:#ff7948}.theme1{--t:#49dfce}.theme2{--t:#bb94ff}.theme3{--t:#ffcf45}
+body{background:radial-gradient(ellipse at 60% 0%,#261b21,transparent 600px),#0c0b10}
+main{max-width:790px}header{margin-bottom:14px}.brand span{font-style:italic}
+nav.coursebar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+nav.coursebar button{font-size:14px;padding:8px 2px}
+#course:not([hidden]){display:block}
+#course>.plain{margin-bottom:12px}
+.summit{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:24px;background:linear-gradient(110deg,#21191d,#101018);border:1px solid #44333a;border-radius:23px}
+.summit:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 85% 60%,var(--t),transparent 63%);opacity:.38}
+.summit img{width:36%;max-width:210px;border-radius:14%;box-shadow:0 0 32px -8px var(--t)}
+.summit>div{width:59%}.eyebrow,.balance,.summit strong{font-weight:850;color:var(--t);letter-spacing:.05em;font-size:14px}
+.summit h1{font-size:clamp(21px,6vw,46px);line-height:1.23;letter-spacing:-.05em;margin:10px 0}.balance{color:white;white-space:pre-wrap;letter-spacing:0}
+.gauge{height:7px;background:#ffffff25;border-radius:6px;overflow:hidden;margin:15px 0 6px}.gauge div{height:100%;background:var(--t)}
+.actions,.pads{display:flex;gap:6px;margin:12px 0}.actions button,.pads button{flex:1;font-size:14px;padding:9px 1px;background:#201f28}
+.lead{display:grid;grid-template-columns:1fr auto;align-items:center;padding:18px;border:1px solid var(--t);border-radius:16px;background:#211c22;gap:4px 8px}.lead h2{font-size:20px;margin:0}.lead .cta{grid-area:1/2/3/3;background:var(--t)}
+.dailyQ,.skin{background:none;border:1px solid #403640;padding:12px;border-radius:13px;width:100%;margin:10px 0 0;color:#ffcc70;font-size:15px;font-weight:bold}.skin{color:var(--t);border-color:var(--t)}
+.path{position:relative;margin:20px auto 14px}.path h2{font-size:16px;color:#cecbd9;margin:24px 0 14px;letter-spacing:.06em}
+.stop{position:relative;display:flex;align-items:center;gap:12px;text-align:left;width:90%;background:#1b1b24;border:1px solid #343440;padding:10px 14px;border-radius:19px;margin-bottom:18px;min-height:70px;box-shadow:0 4px #08080d}
+.stop:nth-of-type(even){margin-left:10%}.stop:not(:last-child):after{position:absolute;content:'';bottom:-19px;left:55%;height:17px;border-left:3px dotted #675e68}.stop:nth-of-type(even):after{left:43%}
+.stop strong{background:#34333e;border-radius:50%;font-size:19px;min-width:46px;text-align:center;line-height:46px}.stop small{margin-left:auto;font-weight:850;white-space:nowrap;color:#c1becb}.stop.now strong,.pads .lit{background:var(--t);color:#131219}.stop.now,.stop:hover{border-color:var(--t)}.stop.done strong{background:#165447;color:#73f2cd}.stop.done small{color:#73f2cd}
+#course .tiny{font-size:14px;line-height:1.7}.lab{padding:12px;background:#21212c;border-radius:16px;margin:14px 0}.panel>.plain{display:inline-block;margin:7px 4px 0 0}.panel>.cta{margin:6px 5px 6px 0}.lessonDiagram{max-width:100%}
+@media(max-width:520px){.summit{padding:13px}.summit .eyebrow,.summit strong,.balance{font-size:12px}.summit img{width:38%}.lead{padding:12px}.lead .cta{padding:10px;font-size:14px}.lead h2{font-size:17px}.stop{width:95%;padding:10px;gap:9px}.stop:nth-of-type(even){margin-left:5%}.actions button{font-size:13px}.pads{gap:3px}.pads button{font-size:13px}.brand span{letter-spacing:1px}.path h2{font-size:15px}.stop small{font-size:12px}}
+.summit.stage1:after,.summit.stage2:after,.summit.stage3:after{content:'';inset:0;position:absolute;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 40px,#ffffff0a 41px 48px)}
+.summit.stage2:after,.summit.stage3:after{background:conic-gradient(from 145deg at 90% 0%,transparent,#fff2 30deg,transparent 65deg),conic-gradient(from 134deg at 49% 0%,transparent,#fff2 24deg,transparent 52deg)}
+.summit.stage3 img{outline:3px solid #ffd979;box-shadow:0 0 38px var(--t)}
+ 
+.summit h1{font-size:clamp(18px,4.6vw,35px);line-height:1.36;letter-spacing:-.055em;text-wrap:balance}
+.status6{color:#ffdb96;text-align:center;padding:12px 0 0;font-size:14px;font-weight:bold;white-space:pre-wrap}
+.path h2{color:#faf7ff;font-size:18px;border-bottom:1px solid #383641;padding:12px 0;display:flex;justify-content:space-between}.path h2 small{color:var(--t)}
+.earGate{width:100%;min-height:52px;padding:12px 6px;border-radius:14px;font-size:15px;border:1px solid #408579;color:#8ff4da;background:linear-gradient(110deg,#17322e,#17252a);font-weight:800;margin:9px 0}.earGate:hover{border-color:#8ff4da}
+.path .earGate{margin-top:0}.tone6{display:flex;gap:6px;align-items:center;margin:10px 0 16px}.tone6 b{margin-right:auto;font-size:14px}.tone6 .plain{font-size:14px}.tone6 .active6,.ear6 .pads .lit{background:var(--t);color:#15101a}
+.ear6 .earAnswers{display:grid;grid-template-columns:1fr 1fr}.earAnswers .cta{font-size:22px;text-align:center;margin:0;width:100%}.ear6 .pads button{font-size:19px}
+@media(max-width:430px){.summit h1{font-size:clamp(16px,4.95vw,21px)}.status6{font-size:12px}.earGate{font-size:14px}.tone6 .plain{padding:9px}.summit>div{width:62%}.summit img{width:36%}}
+.tabs7,.nav7,.music7{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}.tabs7 button{flex:1}.tabs7 .active6{background:var(--t);color:#18131a}.music7 button{background:#292635;font-size:15px}
+.demo7,.neck7,.test7{min-width:0;max-width:100%;margin:16px 0}.test7{border-top:1px solid #494355;padding-top:18px}.panel .reading{font-size:17px;line-height:1.85}.rail7{overflow:auto;padding:8px 0;max-width:100%}.strings7{display:grid;grid-template-columns:46px repeat(13,minmax(41px,1fr));min-width:605px;background:#201d22;border-radius:12px;isolation:isolate}.strings7>*{text-align:center;font-size:14px;padding:5px 0}.strings7 b{position:sticky;left:0;z-index:1;background:#28252f;line-height:34px}.strings7 button{border:0;border-right:2px solid #968574;background:linear-gradient(#332826 47%,#8d8177 48% 52%,#332826 53%);height:44px;font-weight:750;text-shadow:0 1px 3px black}.strings7 button:nth-child(14n+2){border-right:4px solid white}.strings7 .spot7{background:radial-gradient(circle,#83efd3 55%,#322927 57%);color:#14161d;text-shadow:none}.strings7 .root7{background:radial-gradient(circle,#ffb370 55%,#322927 57%)}.strings7 .lit,.beat7{background:#ff7144!important;color:#111!important}.read7,.demo7 small,.neck7 small{color:#cbc7d3;font-size:14px}.read7{margin-top:6px}.strip7{display:flex;align-items:center;min-width:max-content;gap:3px}.strip7 span{background:#302a39;text-align:center;border-radius:9px;min-width:41px;padding:5px;font-weight:900;color:#ffcc89}.strip7 small{display:block}.gap7{font-size:13px!important}.sum7{background:#24222c;border-radius:12px;padding:12px;color:#96ead1;font-weight:bold;white-space:pre-wrap}
+.pulse7{display:grid;grid-template-columns:repeat(8,1fr);margin-top:10px;gap:2px}.pulse7>*{text-align:center;background:#302938;padding:6px 0}.pulse7>*:nth-child(odd){background:#453239;color:#ffcd91}.pulse7 span{font-size:25px;line-height:36px}.pulse7 svg{vertical-align:middle}
+#sfx7{font-size:13px;min-height:33px;padding:4px 8px;margin-bottom:8px}.nav7 .cta{width:auto;flex:1}.test7 h3{margin:6px 0}.demo7 .lessonDiagram{margin-inline:0}.steps7{color:#9ce6d2;font-size:14px}.panel{min-width:0}
+.portal8,.pList8{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.gate8,.line8{background:linear-gradient(120deg,#32211e,#20191f);border:1px solid #94523f;border-radius:14px;padding:14px;text-align:left;display:grid;gap:6px}.gate8 small{font-size:12px;color:#ffbe8a;font-weight:850;letter-spacing:.08em}.gate8:nth-child(2){background:linear-gradient(120deg,#182931,#172127);border-color:#395e60}.gate8:nth-child(2) small{color:#86e1d1}.line8{display:block;background:#211f28;width:100%;border-color:#3b3745;margin:9px 0;font-size:16px;font-weight:bold}.line8:hover,.gate8:hover{border-color:var(--t)}
+.pic8 svg{width:100%;display:block;background:#0d0d14;border-radius:12px}.pList8 button[aria-pressed=true]{background:var(--t);color:#100e14}.pList8 button{font-size:14px;padding:7px}.tip8{padding:12px;background:#21232e;border-left:3px solid #ffc484;margin:10px 0;line-height:1.7;border-radius:5px}.tip8 b{color:#ffc484}
+.knob8{display:grid;grid-template-columns:76px 1fr 22px;gap:6px;align-items:center;margin:15px 0}.knob8 input{accent-color:var(--t);width:100%;height:32px}.beats8{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.beats8 b{padding:12px 1px;text-align:center;font-size:20px;border-radius:12px;background:#32323d}.beats8 small{display:block;font-size:14px}.drill8 button{margin:6px 4px 0 0}.gate8{font-size:16px}.gate8 b{line-height:1.5}#course>a.plain{display:inline-block;margin:4px;color:#85e4d5}
+@media(max-width:480px){.gate8{padding:10px;font-size:14px}.gate8 small{letter-spacing:0}.pList8 button{font-size:13px}.beats8 small{font-size:13px}}
+.gate8:nth-child(2){background:linear-gradient(105deg,#17342f,#11171c);grid-template-columns:1fr min(15vw,78px);align-items:center;gap:4px}.gate8:nth-child(2) img{width:100%;border-radius:18%;grid-row:1/3;grid-column:2}.shelf8{display:flex;gap:16px;align-items:center;margin:12px 0}.shelf8 img{width:24%;max-width:108px;border-radius:19%}.shelf8 h1{font-size:clamp(21px,4vw,34px);margin:0}.pic8{overflow-x:auto}.pic8 svg{min-width:450px}.pose8{max-width:510px;margin:auto;background:#101119;border-radius:15px;padding:8px}.pose8 svg{width:100%;display:block}.pose8 p{font-size:14px;margin:5px 8px;color:#ffca7f}
+#course button{touch-action:manipulation;min-height:44px}.nav9,.frets9{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.frets9{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}.frets9 button.plain{padding:7px 0;min-width:0;font-size:13px;border-radius:6px;background:#493431;color:white}.frets9 button:first-child{background:#293143;border-right:3px solid ivory}.frets9 small{display:block;font-size:15px;color:#ffc779}.frets9 .beat7,.beats8 .beat7{background:#ffb55e!important;color:#14131a!important}.beat7 small{color:inherit!important}#course .tip8 .plain{margin:3px 1px}#course .frets9 button.plain{margin:0}#course .panel>button{margin-block:5px}
+</style><link rel="canonical" href="https://bassshow.rocks/quest.html"><link rel="icon" href="quest-v08/hero.webp"><meta property="og:image" content="https://bassshow.rocks/quest-v08/hero.webp"></head>
+<body><main>
+<header><div class="brand"><img id="bsbrand" alt="BASS SHOW"><span>QUEST</span></div><div class="lang" aria-label="Language"><button data-lang="ja">日本語</button><button data-lang="zh">中文</button><button data-lang="en">EN</button></div></header><a id="hubBack" class="plain" style="color:#e3e0ee;margin-right:8px;display:inline-block" href="games.html">ゲーム一覧</a><button class="plain" id="sfx7">効果音 ON</button>
+<nav class="coursebar" aria-label="BASS SHOW Quest"><button class="plain" id="learnbtn"></button><button class="plain" id="freebtn"></button><button class="plain" id="librarybtn"></button></nav>
+<section id="course" hidden></section>
+<section id="home"><div class="week"><b id="dayTitle"></b><div id="days"></div></div>
+<div class="hero"><div class="kicker">BASS SHOW SKILL · 0.4</div><h1>BASS<span style="color:#ff653c"> / </span>SKILL<span style="color:var(--accent)">.</span></h1><div class="sub" data-t="title"></div><p data-t="intro"></p><div class="hero-demo"><div class="demo-cell"><small>R</small><b>C</b></div><div class="demo-cell target"><small>3</small><b>E</b></div><div class="demo-cell"><small>5</small><b>G</b></div><div class="demo-cell"><small>♭7</small><b>B♭</b></div></div><p class="tiny" style="margin-top:8px" data-t="example"></p></div>
+<div class="panel"><h2 class="title" id="pick"></h2><div class="tracks"><button class="option" data-track="mix"></button><button class="option" data-track="note"></button><button class="option" data-track="tone"></button></div><p class="tiny" id="desc"></p></div><div class="start-grid"><div class="panel"><h2 class="title" data-t="instrument"></h2><div class="options" id="string-options"><button class="option" data-strings="4"><strong data-t="four"></strong><small>E · A · D · G</small></button><button class="option" data-strings="5"><strong data-t="five"></strong><small>B · E · A · D · G</small></button></div><h2 class="title" data-t="level"></h2><div class="options"><button class="option" data-level="basic"><strong data-t="basic"></strong><small data-t="basicNote"></small></button><button class="option" data-level="pro"><strong data-t="pro"></strong><small data-t="proNote"></small></button></div><details class="howto"><summary data-t="rule"></summary><p data-t="ruleBody"></p></details></div>
+<div class="panel"><h2 class="title" data-t="selectMode"></h2><div class="buttons"><button class="cta" id="battle" data-t="battle"></button><button class="cta daily" id="daily" data-t="daily"></button><button class="cta alt" id="practice" data-t="practice"></button></div><p class="tiny" data-t="modeNote"></p><div class="divider"></div><div class="section-row"><span class="tiny" data-t="best"></span><strong id="best-score">—</strong></div><div class="section-row" style="margin-top:8px"><span class="tiny" data-t="sessions"></span><strong id="total-sessions">—</strong></div></div></div>
+<div class="panel"><h2 class="title" data-t="recent"></h2><div id="recent" class="history"></div></div>
+<div class="foot" data-t="privacy"></div>
+</section>
+<section id="play" hidden>
+<div class="play-top"><div class="metric"><small data-t="points"></small><b id="score">0</b></div><div class="metric"><small data-t="question"></small><b id="qno">1/10</b></div><div class="metric"><small data-t="combo"></small><b id="combo">0</b></div><div class="metric"><small data-t="time"></small><b id="timer">60s</b></div></div>
+<div class="progress"><i id="progress"></i></div>
+<div class="panel question"><span data-t="find"></span><div class="chord" id="chord"></div><div class="ask" id="ask"></div><span id="interval-note"></span></div>
+<div class="panel"><div class="fret-title"><b data-t="fretboard"></b><span id="range-label" class="tiny"></span></div><div id="board" class="board" role="group" aria-label="Bass fretboard"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="play-actions"><button class="plain" id="skip" data-t="skip"></button><button class="plain" id="quit" data-t="quit"></button></div></div>
+</section>
+<section id="result" hidden>
+<div class="panel result-hero"><div class="kicker" id="result-kicker"></div><p class="rank" id="rank"></p><div class="score-big" id="result-score">0</div><div class="tiny" data-t="points"></div><div class="grid2"><div class="metric"><small data-t="accuracy"></small><b id="accuracy">—</b></div><div class="metric"><small data-t="avg"></small><b id="avg">—</b></div><div class="metric"><small data-t="correct"></small><b id="correct-result">—</b></div><div class="metric"><small data-t="maxCombo"></small><b id="max-combo">—</b></div></div></div>
+<div class="panel"><h2 class="title" data-t="coach"></h2><div id="coach" aria-live="polite"></div><p class="tiny" data-t="coachNote"></p></div>
+<div class="panel"><h2 class="title" data-t="review"></h2><div id="review-list" class="history"></div></div>
+<div class="buttons"><button class="cta" id="retry" data-t="retry"></button><button class="cta alt" id="weak" data-t="weak"></button><button class="cta alt" id="copy" data-t="copy"></button><button class="cta alt" id="savecard"></button><button class="plain" id="back" data-t="back"></button></div><div class="status" id="status" aria-live="polite"></div>
+<div class="foot" data-t="resultNote"></div>
+</section></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const I={
+ja:{title:"コードトーン・クエスト",intro:"コードの役割を理解して、指板上の正しい音を素早く探そう。楽器がなくても10問でトレーニング。",example:"例：C7の3度はE。指定された音を指板で探します。",instrument:"ベースを選択",four:"4弦ベース",five:"5弦ベース",level:"レベル",basic:"基本",basicNote:"メジャー・マイナー三和音",pro:"応用",proNote:"7th・m7・Maj7・m7♭5",rule:"ゲームのルールを見る",ruleBody:"表示されたコードの指定された度数（ルート、3度、5度、7度など）を、表示範囲の指板から1つ選びます。正しい音はどの弦・オクターブでもOK。バトルは最大60秒、全10問。正解100点＋最大50点の速さボーナス、3連続ごとに30点。練習は制限時間なし、速さボーナスなし。",selectMode:"モードを選択",battle:"60秒バトル",daily:"今日のチャレンジ",practice:"じっくり練習",modeNote:"全モード10問。今日のチャレンジは同日・同じ設定で共通問題。",best:"バトル自己ベスト（設定別）",sessions:"この端末の完了回数",recent:"最近の記録",privacy:"個人試作版 · 通信・ログイン・課金なし · 結果は端末内に保存（環境により保存不可）",points:"POINTS",question:"問題",combo:"コンボ",time:"残り",find:"このコードの指定音を探す",fretboard:"指板（上が高音弦）",skip:"わからない / 答えを見る",next:"次の問題へ",seeResult:"結果を見る",quit:"中断して戻る",accuracy:"正答率",avg:"平均回答時間",correct:"正解数",maxCombo:"最大コンボ",coach:"次の練習アドバイス",coachNote:"今回の回答を使ったルールベース診断です。AI・演奏判定は未接続です。",review:"回答の振り返り",retry:"同じモードでもう一度",weak:"苦手を復習",copy:"結果をコピー",back:"ホームに戻る",resultNote:"このスコアはゲーム内成績であり、実際の演奏能力の評価ではありません。",empty:"まだ記録がありません。まず10問に挑戦！",right:"正解！",wrong:"不正解",skipped:"スキップ",answer:"正解の音：",your:"選んだ音：",timedOut:"制限時間終了",findDegree:"を探せ",frets:"フレット",reviewLabel:"苦手復習",practiceLabel:"練習完了",battleLabel:"バトル結果",dailyLabel:"今日のチャレンジ",noWeak:"今回の誤答はありません。応用レベルや別の指板範囲で練習してみよう。",weakText:"まずはこの度数を意識して復習しましょう：",weakDetail:"同じコードタイプ・度数を別のルートで繰り返すと、指板の理解を深められます。",notReached:"未回答",copied:"結果をコピーしました。",copyFail:"コピーできませんでした。画面の結果をスクリーンショットで保存できます。",quitConfirm:"今回の記録は保存されません。ホームに戻りますか？",practiceRank:"PRACTICE COMPLETE",newBest:"自己ベスト更新",offline:"オフライン試作版",milliseconds:"秒",noResponse:"—",total:"全10問",date:"日付"},
+zh:{title:"和弦音挑战",intro:"理解和弦音的功能，在指板上快速找出正确的音。无需拿起乐器，10题即可练习。",example:"例如：C7的3度音是E。请在指板上找出指定音。",instrument:"选择贝斯",four:"四弦贝斯",five:"五弦贝斯",level:"选择难度",basic:"基础",basicNote:"大三和弦・小三和弦",pro:"进阶",proNote:"7th・m7・Maj7・m7♭5",rule:"查看游戏规则",ruleBody:"根据显示的和弦和度数，在指板显示范围内点击一个正确位置。任意弦和八度均可。对战限时60秒，共10题。答对100分，速度奖励最高50分，每连对3题奖励30分。练习不限时，无速度奖励。",selectMode:"选择模式",battle:"60秒对战",daily:"今日挑战",practice:"自由练习",modeNote:"每局10题。今日挑战在同一天、相同设置下使用相同题目。",best:"对战最佳成绩（按设置）",sessions:"本机完成次数",recent:"最近记录",privacy:"私有试用版 · 无联网、登录、支付 · 结果保存在本机（部分环境可能无法保存）",points:"POINTS",question:"题目",combo:"连对",time:"剩余",find:"找到和弦的指定音",fretboard:"指板（高音弦在上方）",skip:"不会 / 看答案",next:"下一题",seeResult:"查看成绩",quit:"退出",accuracy:"正确率",avg:"平均答题时间",correct:"正确数",maxCombo:"最高连对",coach:"下一步练习建议",coachNote:"根据本次答题自动生成的规则分析。尚未接入AI或演奏识别。",review:"答题回顾",retry:"再玩一次",weak:"复习易错音",copy:"复制成绩",back:"返回首页",resultNote:"游戏分数不等于实际演奏能力。",empty:"暂无记录，开始你的10题挑战！",right:"正确！",wrong:"答错了",skipped:"跳过",answer:"正确音：",your:"选择的音：",timedOut:"时间到",findDegree:"",frets:"品",reviewLabel:"错题复习",practiceLabel:"练习完成",battleLabel:"对战结果",dailyLabel:"今日挑战",noWeak:"本次没有错题。试试进阶难度或不同把位。",weakText:"优先复习以下度数：",weakDetail:"在不同根音上反复练习同一和弦类型和度数，可以加深指板理解。",notReached:"未答",copied:"成绩已复制。",copyFail:"复制失败，可以截屏保存成绩。",quitConfirm:"本次成绩不会保存。确定返回首页？",practiceRank:"PRACTICE COMPLETE",newBest:"刷新个人纪录",offline:"离线试用版",milliseconds:"秒",noResponse:"—",total:"共10题",date:"日期"},
+en:{title:"Chord Tone Quest",intro:"Understand chord functions and find the right notes across your bass fretboard. Ten questions, no instrument required.",example:"Example: the 3rd of C7 is E. Find that note on the fretboard.",instrument:"Choose your bass",four:"4-string bass",five:"5-string bass",level:"Difficulty",basic:"Foundation",basicNote:"Major and minor triads",pro:"Advanced",proNote:"7th, m7, Maj7, m7♭5",rule:"How to play",ruleBody:"Find a position that matches the requested chord degree. Any string or octave in the displayed range is valid. Battle: 10 questions, 60 seconds. +100 per correct answer, up to +50 speed bonus, and +30 per 3 correct in a row. Practice has no timer or speed bonus.",selectMode:"Choose your mode",battle:"60-second battle",daily:"Daily challenge",practice:"Untimed practice",modeNote:"10 questions in each mode. Daily challenge uses a shared set for the same day and settings.",best:"Battle personal best (per setup)",sessions:"Completed on this device",recent:"Recent sessions",privacy:"Private prototype · no network, sign-in or payment · scores stored on device when supported",points:"POINTS",question:"QUESTION",combo:"STREAK",time:"TIME",find:"Find the requested chord tone",fretboard:"Fretboard (highest string on top)",skip:"Skip / reveal",next:"Next question",seeResult:"View results",quit:"Quit",accuracy:"Accuracy",avg:"Avg. response",correct:"Correct answers",maxCombo:"Best streak",coach:"Recommended next step",coachNote:"Rule-based feedback from your answers. No AI or instrument recognition yet.",review:"Answer review",retry:"Play again",weak:"Review weak spots",copy:"Copy results",back:"Home",resultNote:"Game scores are not a measurement of overall bass performance.",empty:"No sessions yet. Try your first 10 questions!",right:"Correct!",wrong:"Incorrect",skipped:"Skipped",answer:"Correct note:",your:"Your note:",timedOut:"Time is up",findDegree:"",frets:"frets",reviewLabel:"Weak spot review",practiceLabel:"Practice complete",battleLabel:"Battle result",dailyLabel:"Daily challenge",noWeak:"No incorrect answers this session. Try advanced chords or a different fret range.",weakText:"Focus on these chord degrees next:",weakDetail:"Repeat the same chord type and degree with different roots to improve fretboard fluency.",notReached:"Not reached",copied:"Result copied.",copyFail:"Copy failed. You can capture a screenshot instead.",quitConfirm:"This session will not be saved. Return home?",practiceRank:"PRACTICE COMPLETE",newBest:"New personal best",offline:"Offline prototype",milliseconds:"s",noResponse:"—",total:"10 questions",date:"Date"}
+};
+const D={R:{ja:"ルート（根音）",zh:"根音",en:"Root"},b3:{ja:"短3度（♭3）",zh:"小三度（♭3）",en:"Minor 3rd (♭3)"},"3":{ja:"長3度（3）",zh:"大三度（3）",en:"Major 3rd"},b5:{ja:"減5度（♭5）",zh:"减五度（♭5）",en:"Diminished 5th"}, "5":{ja:"完全5度（5）",zh:"纯五度（5）",en:"Perfect 5th"},b7:{ja:"短7度（♭7）",zh:"小七度（♭7）",en:"Minor 7th (♭7)"}, "7":{ja:"長7度（7）",zh:"大七度（7）",en:"Major 7th"}};
+const CHORDS={maj:{suffix:"",degrees:[["R",0],["3",4],["5",7]]},min:{suffix:"m",degrees:[["R",0],["b3",3],["5",7]]},dom7:{suffix:"7",degrees:[["R",0],["3",4],["5",7],["b7",10]]},min7:{suffix:"m7",degrees:[["R",0],["b3",3],["5",7],["b7",10]]},maj7:{suffix:"maj7",degrees:[["R",0],["3",4],["5",7],["7",11]]},half:{suffix:"m7♭5",degrees:[["R",0],["b3",3],["b5",6],["b7",10]]}};
+const LETTERS=["C","D","E","F","G","A","B"], NAT=[0,2,4,5,7,9,11], ROOTS=["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"], NOTES=["C","C♯ / D♭","D","D♯ / E♭","E","F","F♯ / G♭","G","G♯ / A♭","A","A♯ / B♭","B"];
+const RANGE=[[0,5],[3,8],[7,12]], TUNE={4:[7,2,9,4],5:[7,2,9,4,11]},STR={4:["G","D","A","E"],5:["G","D","A","E","B"]};
+const STORE="bs-skill-02";
+const RANKS=["STARTER","ROOKIE","GROOVE SEEKER","TONE HUNTER","NECK EXPLORER","CHORD NAVIGATOR","BASS SPECIALIST","TONE MASTER","GROOVE LEGEND","BASS EMPEROR","CHORD GOD"];
+let data={history:[],best:{},weak:{},lang:"ja",strings:4,level:"basic"};
+try{let x=JSON.parse(localStorage.getItem(STORE)||"null");if(x&&Array.isArray(x.history))data={...data,...x};}catch{}
+const entryLang=typeof location==='undefined'?null:new URLSearchParams(location.search).get('lang');
+let lang=['ja','zh','en'].includes(entryLang)?entryLang:I[data.lang]?data.lang:"ja",strings=[4,5].includes(data.strings)?data.strings:4,level=["basic","pro"].includes(data.level)?data.level:"basic";
+let track=['mix','tone','note'].includes(data.track)?data.track:'mix';
+const tr=(a,b,c)=>({ja:a,zh:b,en:c})[lang], trackName=x=>({note:tr('音名 → 指板','音名找位','Notes'),tone:tr('コードトーン','和弦音','Chord tones'),mix:tr('総合10問','综合10题','Mixed 10')})[x||track];
+function hub(){
+ $('pick').textContent=tr('トレーニング','选择训练','Choose a drill');
+ document.querySelectorAll('[data-track]').forEach(b=>{b.textContent=trackName(b.dataset.track);b.classList.toggle('active',track===b.dataset.track);b.onclick=()=>{track=b.dataset.track;data.track=track;save();translate()}});
+ let mix=track==='mix', n=track==='note';
+ document.querySelector('[data-t=title]').textContent=trackName();
+ document.querySelector('[data-t=intro]').textContent=tr('表示範囲で正しい音を1つタップ。どの弦でもOK。','在显示范围内点击一个正确位置，任意弦均可。','Tap any matching position on the visible strings.');
+ $('desc').textContent=mix?tr('音名5問とコードトーン5問を交互に出題。','音名和和弦音各5题，交替进行。','Alternate five notes with five chord tones.'):n?tr('基本は自然音、応用は全12音。','基础为自然音，进阶为全部12音。','Natural notes first, all 12 in Advanced.'):tr('コード名と度数から音を探そう。','根据和弦与度数找音。','Find a note by its chord degree.');
+ document.querySelector('.hero-demo').hidden=n;document.querySelector('[data-t=example]').hidden=n;
+ if(n||mix){document.querySelector('[data-t=basicNote]').textContent=tr('自然音','自然音','Natural notes')+(mix?' + triads':'');document.querySelector('[data-t=proNote]').textContent=tr('全12音','全部12音','12 notes')+(mix?' + 7ths':'')}
+ $('days').replaceChildren();let days=0;for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let ds=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),hit=data.history.some(x=>x.date===ds&&x.answered===10&&x.correct>0);if(hit)days++;let a=make('span',d.getDate(),hit?'hit':'');a.title=ds;$('days').append(a)}
+ $('dayTitle').textContent=tr('直近7日','近7天','Last week')+' · '+days+'/7';
+}
+let game=null,last=null,interval=0,advanceTimer=0;const t=k=>I[lang][k]||k,degree=k=>D[k]?.[lang]||k;
+function save(){data.lang=lang;data.strings=strings;data.level=level;try{localStorage.setItem(STORE,JSON.stringify(data));}catch{}}
+function key(){return strings+":"+level+":"+track}
+function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function seedHash(text){let h=2166136261;for(let c of text){h=Math.imul(h^c.charCodeAt(0),16777619);}return h>>>0}
+function rng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let x=Math.imul(a^(a>>>15),1|a);x^=x+Math.imul(x^(x>>>7),61|x);return ((x^(x>>>14))>>>0)/4294967296}}
+function choice(a,r){return a[Math.floor(r()*a.length)]}
+function chordName(q){return ROOTS[q.root]+CHORDS[q.type].suffix}
+function spell(root,deg,pitch){let offset={R:0,b3:2,"3":2,b5:4,"5":4,b7:6,"7":6}[deg];let i=(LETTERS.indexOf(ROOTS[root][0])+offset)%7;let diff=((pitch-NAT[i]+18)%12)-6;return LETTERS[i]+({0:"",1:"♯",2:"𝄪","-1":"♭","-2":"𝄫"}[diff]??"")}
+function poolFor(l){let types=l==="basic"?["maj","min"]:Object.keys(CHORDS);let out=[];for(let type of types)for(let root=0;root<12;root++)for(let [deg,semi] of CHORDS[type].degrees)out.push({root,type,deg,semi,pitch:(root+semi)%12});return out}
+function weakKey(q){return q.note?'note:'+q.pitch:q.type+":"+q.deg}
+function generate(mode,s,l,seed,focus=[]){
+ let r=rng(seed+487),cq=chords(mode,s,l,seed,focus),allowed=l==='basic'?NAT:ROOTS.map((_,i)=>i),notes=allowed.flatMap(pitch=>RANGE.map(range=>({note:true,pitch,root:pitch,range,deg:'R',type:'maj'})));
+ let out=[],i=0,subset=mode==='review'?focus:[],onlyNote=subset.length&&subset.every(k=>k.startsWith('note:')),onlyChord=subset.length&&subset.every(k=>!k.startsWith('note:'));
+ for(let j=0;j<10;j++){
+ if(onlyNote||(!onlyChord&&(track==='note'||track==='mix'&&j%2===0))){
+ let p=notes.filter(q=>!subset.length||subset.includes(weakKey(q)));if(!p.length)p=notes;
+ let a=p.filter(q=>!out.includes(q)&&out.at(-1)?.pitch!==q.pitch);if(!a.length)a=p.filter(q=>q!==out.at(-1));out.push(choice(a.length?a:p,r))
+ }else out.push(cq[i++])}return out
+}
+const qt=q=>q.note?tr('音名','音名','Note'):degree(q.deg);
+const wt=k=>k.startsWith('note:')?trackName('note')+' · '+ROOTS[Number(k.split(':')[1])]:(CHORDS[k.split(':')[0]].suffix||'major')+' · '+degree(k.split(':')[1]);
+function chords(mode,s,l,seed,focus=[]){let r=rng(seed),pool=poolFor(l),out=[],used=new Set();for(let i=0;i<10;i++){let avail=pool.filter(q=>!used.has(q.root+":"+q.type+":"+q.deg));let prev=out[i-1];if(prev){let diff=avail.filter(q=>q.root!==prev.root||q.type!==prev.type);if(diff.length)avail=diff}if(mode==="review"&&focus.length){let strict=avail.filter(q=>focus.includes(weakKey(q)));if(strict.length)avail=strict}else if(mode==="practice"&&r()<.6){let prioritized=avail.filter(q=>(data.weak?.[weakKey(q)]||0)>0);if(prioritized.length)avail=prioritized}let q={...choice(avail,r),range:choice(RANGE,r)};used.add(q.root+":"+q.type+":"+q.deg);out.push(q)}return out}
+function make(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function show(id){stop7();for(let x of ["home","play","result","course"])$(x).hidden=x!==id;window.scrollTo(0,0)}
+function translate(){refreshBrand();$("savecard").textContent=courseText("結果画像を保存","保存成绩卡","Save result card");if(!$("course").hidden)renderCourse();document.documentElement.lang=lang==="zh"?"zh-Hans":lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll("[data-lang]").forEach(e=>{e.classList.toggle("selected",e.dataset.lang===lang);e.setAttribute("aria-pressed",e.dataset.lang===lang)});document.querySelectorAll("[data-strings]").forEach(e=>{e.classList.toggle("active",Number(e.dataset.strings)===strings);e.setAttribute("aria-pressed",Number(e.dataset.strings)===strings)});document.querySelectorAll("[data-level]").forEach(e=>{e.classList.toggle("active",e.dataset.level===level);e.setAttribute("aria-pressed",e.dataset.level===level)});renderHome();if(game&&!game.done&&!$("play").hidden){renderQuestion(false);if(game.locked&&game.answers.length)showFeedback(game.answers.at(-1));}if(last&&!$("result").hidden)renderResult()}
+function renderHome(){hub(); $("best-score").textContent=data.best?.[key()]??"—";$("total-sessions").textContent=data.totalSessions??data.history.length;let h=$("recent");h.replaceChildren();if(!data.history.length){h.append(make("div",t("empty"),"tiny"));return}for(let x of data.history.slice(0,5)){let row=make("div",undefined,"entry"),left=make("div"),right=make("strong",x.score+" PT");left.append(make("strong",x.mode==="daily"?t("dailyLabel"):x.mode==="battle"?t("battleLabel"):t("practiceLabel")),make("div",trackName(x.track||"tone")+" · "+x.date+" · "+x.strings+"S · "+t(x.level)+" · "+x.correct+"/10","tiny"));row.append(left,right);h.append(row)}}
+function start(mode,seed,focus=[]){clearInterval(interval);clearTimeout(advanceTimer);let fixed=mode==="daily"?seedHash(today()+":"+strings+":"+level+":"+track):seed??seedHash(String(Date.now())+":"+Math.random());game={track,mode,seed:fixed,date:today(),strings,level,questions:generate(mode,strings,level,fixed,focus),index:0,answers:[],score:0,combo:0,maxCombo:0,locked:false,done:false,started:performance.now(),questionStart:performance.now(),timed:mode==="battle"||mode==="daily",focus};show("play");renderQuestion();refresh();if(game.timed)interval=setInterval(tick,50)}
+function refresh(){let g=game;$("score").textContent=g.score;$("qno").textContent=Math.min(g.index+1,10)+"/10";$("combo").textContent=g.combo;$("progress").style.width=(g.answers.length*10)+"%";$("timer").textContent=g.timed?Math.max(0,Math.ceil((60000-(performance.now()-g.started))/1000))+"s":"∞";$("skip").disabled=g.timed&&g.locked;$("skip").textContent=g.locked&&!g.timed?t(g.answers.length===10?"seeResult":"next"):t("skip")}
+function tick(){if(!game||game.done)return;refresh();if(performance.now()-game.started>=60000)finish(true)}
+function renderQuestion(reset=true){if(!game||game.done)return;let q=game.questions[game.index];if(!q)return;document.querySelector('[data-t=find]').textContent=q.note?trackName('note'):t('find');$("chord").textContent=chordName(q);$("ask").textContent=qt(q)+(lang==="ja"?" "+t("findDegree"):"");$("interval-note").textContent=t("find");$("range-label").textContent=q.range.join("–")+" "+t("frets");let board=$("board");board.replaceChildren();board.style.setProperty("--cols",q.range[1]-q.range[0]+1);board.append(make("div",""));for(let f=q.range[0];f<=q.range[1];f++)board.append(make("div",String(f),"boardnum"+([0,3,5,7,9,12].includes(f)?" mark":"")));for(let s=0;s<game.strings;s++){board.append(make("div",STR[game.strings][s],"stringlabel"));for(let f=q.range[0];f<=q.range[1];f++){let b=make("button",undefined,"position"+(f===0?" open":""));b.type="button";b.dataset.string=s;b.dataset.fret=f;b.setAttribute("aria-label",STR[game.strings][s]+" "+t("frets")+" "+f);b.style.setProperty("--wire",Math.min(3,.8+s*.45)+"px");b.append(make("span",undefined,"dot"));b.disabled=game.locked;b.onclick=()=>answer(s,f);board.append(b)}}
+if(reset){$("feedback").replaceChildren();$("feedback").append(make("p",lang==="ja"?"正しい位置を1つタップ":lang==="zh"?"点击一个正确位置":"Tap one correct position"));game.questionStart=performance.now()}refresh()}
+function answer(s,f,skipped=false){let g=game;if(!g||g.done||g.locked)return;if(g.timed&&performance.now()-g.started>=60000){finish(true);return}g.locked=true;if(!skipped&&g.mode==='practice')sound([43,38,33,28,23][s]+Number(f));let q=g.questions[g.index],pitch=skipped?null:(TUNE[g.strings][s]+f)%12,ok=!skipped&&pitch===q.pitch,ms=Math.max(0,performance.now()-g.questionStart),points=0;if(ok){g.combo++;g.maxCombo=Math.max(g.maxCombo,g.combo);points=100+(g.timed?Math.max(0,Math.floor(50-ms/100)):0)+(g.combo%3===0?30:0);g.score+=points}else{g.combo=0}
+if(!skipped)verdict7(ok);let a={q,s,f,pitch,ok,skipped,ms,points};g.answers.push(a);showFeedback(a);refresh();if(g.timed)advanceTimer=setTimeout(moveNext,750)}
+function moveNext(){if(!game||game.done||!game.locked)return;game.index++;if(game.index>=10){finish(false);return}game.locked=false;renderQuestion()}
+function showFeedback(a){let q=a.q;for(let b of $("board").querySelectorAll(".position")){let s=Number(b.dataset.string),f=Number(b.dataset.fret),p=(TUNE[game.strings][s]+f)%12;b.disabled=true;let chosen=!a.skipped&&s===a.s&&f===a.f;if(p===q.pitch){b.classList.add(chosen?"correct":"solution");b.textContent=spell(q.root,q.deg,p)}else if(chosen){b.classList.add("wrong");b.textContent=NOTES[p].split(" / ")[0]}}
+let feedback=$("feedback");feedback.replaceChildren();feedback.append(make("b",a.ok?t("right")+" +"+a.points+" PT":a.skipped?t("skipped"):t("wrong"),a.ok?"ok":"error"),make("p",chordName(q)+" · "+qt(q)+" → "+spell(q.root,q.deg,q.pitch)));if(!a.ok&&!a.skipped)feedback.append(make("p",t("your")+NOTES[a.pitch]))}
+function rankFor(r){if(r.mode==="practice"||r.mode==="review")return t("practiceRank");if(r.correct===10&&r.score>=1450)return RANKS[10];return RANKS[Math.min(9,Math.floor(r.score/150))]}
+function finish(timeout){let g=game;if(!g||g.done)return;g.done=true;clearInterval(interval);clearTimeout(advanceTimer);const correct=g.answers.filter(a=>a.ok).length,answered=g.answers.length,real=g.answers.filter(a=>!a.skipped),avg=real.length?real.reduce((s,a)=>s+a.ms,0)/real.length:0;let weakCounts={};for(let a of g.answers){let k=weakKey(a.q);data.weak[k]=Math.max(0,(data.weak[k]||0)+(a.ok?-1:1));if(!a.ok)weakCounts[k]=(weakCounts[k]||0)+1}let focus=Object.keys(weakCounts).sort((a,b)=>weakCounts[b]-weakCounts[a]);last={...g,correct,answered,avg,focus,timeout,newBest:false};if(g.mode==="battle"&&g.score>(data.best[key()]||0)){data.best[key()]=g.score;last.newBest=true}data.totalSessions=(data.totalSessions??data.history.length)+1;data.history.unshift({track:g.track,date:g.date,mode:g.mode,strings:g.strings,level:g.level,correct,answered,score:g.score});data.history=data.history.slice(0,500);save();show("result");renderResult()}
+function renderResult(){let r=last;$("result-kicker").textContent=r.timeout?t("timedOut"):r.mode==="daily"?t("dailyLabel"):r.mode==="battle"?t("battleLabel"):r.mode==="review"?t("reviewLabel"):t("practiceLabel");$("rank").textContent=rankFor(r)+(r.newBest?" · "+t("newBest"):"");$("result-score").textContent=r.score;$("accuracy").textContent=Math.round(r.correct/10*100)+"%";$("avg").textContent=r.avg?(r.avg/1000).toFixed(1)+t("milliseconds"):"—";$("correct-result").textContent=r.correct+"/10";$("max-combo").textContent=r.maxCombo;let c=$("coach");c.replaceChildren();if(!r.focus.length){c.append(make("div",r.answered<10?t("notReached")+" "+(10-r.answered)+"/10. "+tr("正解位置を確認し、別の弦でも探してみましょう。","确认正确把位，在其他弦上也试一试。","Find the note on another string too."):t("noWeak")));}else{c.append(make("div",tr("復習ポイント","复习重点","Review focus")));for(let k of r.focus.slice(0,3)){let [ty,d]=k.split(":");c.append(make("div",wt(k),"entry"))}c.append(make("p",tr("正解位置を確認し、別の弦でも探してみましょう。","确认正确把位，在其他弦上也试一试。","Find the note on another string too."),"tiny"))}let list=$("review-list");list.replaceChildren();r.questions.forEach((q,i)=>{let a=r.answers[i],row=make("div",undefined,"entry");row.append(make("div",(i+1)+". "+chordName(q)+" · "+qt(q)+" → "+spell(q.root,q.deg,q.pitch)),make("strong",a?a.ok?"✓":"×":"—",a?a.ok?"ok":"error":"tiny"));list.append(row)});$("weak").disabled=!r.focus.length;$("status").textContent=""}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;save();translate()});document.querySelectorAll("[data-strings]").forEach(b=>b.onclick=()=>{strings=Number(b.dataset.strings);save();translate()});document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{level=b.dataset.level;save();translate()});
+$("battle").onclick=()=>start("battle");$("daily").onclick=()=>start("daily");$("practice").onclick=()=>start("practice");$("skip").onclick=()=>{if(game?.locked&&!game.timed)moveNext();else answer(null,null,true)};$("quit").onclick=()=>{if(confirm(t("quitConfirm"))){if(game)game.done=true;clearInterval(interval);clearTimeout(advanceTimer);game=null;show("home");renderHome()}};$("back").onclick=()=>{game=null;show("home");renderHome()};$("retry").onclick=()=>{strings=last.strings;level=last.level;start(last.mode,undefined,last.focus)};$("weak").onclick=()=>{strings=last.strings;level=last.level;start("review",undefined,last.focus)};
+$("copy").onclick=async()=>{let r=last,txt="ベーシストクエスト | BASS SHOW v0.9 · "+trackName()+"\n"+r.date+" · "+r.strings+" strings · "+t(r.level)+"\n"+(r.mode==="daily"?t("dailyLabel"):r.mode)+" · "+r.score+" PT · "+r.correct+"/10\n"+rankFor(r)+"\n"+r.focus.map(wt).join(" / ");try{await navigator.clipboard.writeText(txt);$("status").textContent=t("copied")}catch{let e=document.createElement("textarea");e.value=txt;e.style.position="fixed";e.style.opacity="0";document.body.append(e);e.select();let ok=false;try{ok=document.execCommand("copy")}catch{}e.remove();$("status").textContent=t(ok?"copied":"copyFail")}};
+window.__BS_TEST={generate,poolFor,spell,chordName,TUNE,CHORDS,RANGE,seedHash,rng, get game(){return game},get last(){return last},today};
+const art={"LOGO": "data:image/jpeg;base64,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"};
+const lessons=[["開放弦とチューニング", "空弦与调弦", "標準4弦は低い方から E–A–D–G。5弦は低音Bを加えて B–E–A–D–G。開放弦はフレットを押さえず鳴らす音です。", "标准四弦从低到高为 E–A–D–G。五弦在最低处加 B。空弦是不按品时发出的音。", "FRETBOARD_FOUR", [["4弦の最低音は？", "四弦最低的空弦音是？", "E", "A", "G", "D"], ["標準5弦で追加する低音弦は？", "标准五弦增加哪条低音弦？", "B", "E", "C", "A"], ["A弦より一つ高い開放弦は？", "A 弦相邻的较高空弦是？", "D", "E", "G", "B"]]], ["指板と半音", "指板与半音", "同じ弦では1フレット上がると半音上がります。Eのすぐ上はF、Bのすぐ上はC。12フレットは開放弦の1オクターブ上です。", "同一条弦每升一品升高半音。E 上方半音是 F，B 上方半音是 C。第12品比空弦高一个八度。", "ICON_FRETBOARD", [["E弦の1フレットは？", "E 弦第1品是？", "F", "F♯", "E♭", "G"], ["A弦の12フレットは何の音名？", "A 弦第12品的音名是？", "A", "B", "G", "D"], ["D弦の2フレットは？", "D 弦第2品是？", "E", "D♯", "F", "C"]]], ["拍と休符", "节拍与休止", "4/4は1小節に四分音符4拍。八分音符は半拍、四分休符は1拍の無音。足で4拍を刻み、八分を「1と2と3と4と」と数えましょう。", "4/4 每小节有四个四分音符拍。八分音符占半拍，四分休止占一拍。脚打四拍，嘴数“1 和 2 和 3 和 4 和”。", "ICON_RHYTHM", [["4/4の1小節は四分音符何拍分？", "4/4 一小节有几个四分音符拍？", "4", "2", "3", "8"], ["四分音符1拍に八分音符はいくつ入る？", "一拍可以容纳几个八分音符？", "2", "1", "3", "4"], ["四分音符を1拍とすると、四分休符は何拍？", "以四分音符为一拍，四分休止占几拍？", "1", "2", "4", "0"]]], ["ルートと音程", "根音与音程", "ルートはコード名の基準音。完全5度はルートから7半音、オクターブは12半音。CならルートはC、5度はGです。", "根音是和弦名称的基准音。纯五度距离根音7个半音，八度为12个半音。C 的根音是 C，五度音是 G。", "ICON_PITCH", [["Cの完全5度は？", "C 的纯五度音是？", "G", "F", "E", "B"], ["Dmのルートは？", "Dm 的根音是？", "D", "F", "A", "C"], ["オクターブは何半音？", "八度包含几个半音？", "12", "7", "8", "5"]]], ["メジャーとマイナー", "大三与小三和弦", "メジャー三和音は R・3・5。マイナーは R・♭3・5。CとCmを比べると、3度だけがEからE♭に変わります。", "大三和弦由 R、3、5 组成，小三和弦由 R、♭3、5 组成。C 和 Cm 的区别是三音从 E 变成 E♭。", "ICON_FRETBOARD", [["Cメジャーの3度は？", "C 大三和弦的三音是？", "E", "E♭", "G", "F"], ["Cmの短3度は？", "Cm 的小三度音是？", "E♭", "E", "G", "B♭"], ["CとCmで変わるのは何度？", "C 和 Cm 改变的是几度音？", "3", "5", "1", "7"]]], ["メジャー／マイナースケール", "大调与自然小调音阶", "Cメジャーは C D E F G A B。Aナチュラルマイナーは A B C D E F G。同じ音集合でも主音が違います。", "C 大调音阶为 C D E F G A B，A 自然小调为 A B C D E F G。音相同，主音不同。", "ICON_PITCH", [["Cメジャーの第4音は？", "C 大调的第四级音是？", "F", "E", "G", "A"], ["Aナチュラルマイナーの第3音は？", "A 自然小调的第三级音是？", "C", "C♯", "D", "E"], ["Cメジャーと同じ音を使う自然短調の主音は？", "与 C 大调使用相同音的自然小调主音是？", "A", "C", "E", "G"]]], ["7thコード", "七和弦", "Cmaj7 は C E G B。C7 は C E G B♭。Cm7 は C E♭ G B♭。ルートと3度・7度を分けて確認すると、コードの種類が見えてきます。", "Cmaj7 是 C E G B，C7 是 C E G B♭，Cm7 是 C E♭ G B♭。分别查看根音、三音和七音，找出和弦类型。", "ICON_FRETBOARD", [["C7の7度音は？", "C7 的七音是？", "B♭", "B", "A", "G"], ["Cmaj7の7度音は？", "Cmaj7 的七音是？", "B", "B♭", "A", "C"], ["Cm7の3度音は？", "Cm7 的三音是？", "E♭", "E", "G", "D"]]], ["裏拍とシンコペーション", "反拍与切分", "「1と2と…」の「と」は拍と拍の間。弱い位置で始まった音が次の拍まで伸びると、シンコペーションの一例になります。", "“1 和 2 和”中的“和”位于两拍之间。弱位置开始的音延续跨过下一拍，是切分的一种。", "ICON_RHYTHM", [["「2と」はどこ？", "“2 和”位于哪里？", "2 → 3 の間 / 之间", "1 → 2 の間 / 之间", "3 → 4 の間 / 之间", "拍の頭 / 拍点"], ["八分音符で「1と2と」を刻むと何音分？", "用八分音符数“1 和 2 和”，共几个八分音符？", "4", "2", "3", "8"], ["次のうち切分の例は？", "哪项是切分的一种？", "裏拍から次の拍をまたぐ / 弱位起音延续过下一拍", "毎拍頭のみに発音 / 只在每拍起音", "全小節休符 / 全小节休止", "拍頭を全てそろえる / 只对齐拍点"]]], ["コード進行とベースライン", "和弦进行与贝斯线", "C–Am–F–Gでは C・A・F・G がルート。Dm7–G7–Cmaj7はCメジャーのii–V–I。まず小節頭のルートを意識し、次に5度や次の根音への経過音を試しましょう。", "C–Am–F–G 的根音依次为 C、A、F、G。Dm7–G7–Cmaj7 是 C 大调的 ii–V–I。先练小节开头的根音，再尝试五度音和过渡音。", "ICON_GAMES", [["C–Am–F–G の2番目のルートは？", "C–Am–F–G 的第二个根音是？", "A", "C", "F", "G"], ["Dm7–G7–Cmaj7 のVは？", "Dm7–G7–Cmaj7 中哪个是 V？", "G7", "Dm7", "Cmaj7", "Am7"], ["Cから半音下のBを経由してCへ戻るとき、直前のアプローチ音は？", "从 C 经下方半音再回 C，回到 C 前的经过音是？", "B", "D", "B♭", "G"]]], ["初級総復習・最初の伴奏", "进阶挑战", "コードが変わっても拍を保ち、各コードのルート・3度・5度・7度を確認しましょう。G7のBとFがCmaj7のCとEへ動く例も指板で確かめましょう。", "换和弦时保持节拍，确认每个和弦的根音、三音、五音和七音。试着在指板上找出 G7 的 B、F 向 Cmaj7 的 C、E 的移动。", "CHAR_LV3_A", [["G7の短7度は？", "G7 的小七度音是？", "F", "F♯", "B", "D"], ["Bから半音上の音は？", "B 向上半音是？", "C", "B♭", "C♯", "D"], ["Fm7 の完全5度は？", "Fm7 的纯五度音是？", "C", "A♭", "E♭", "F"]]]];
+const mastery=Object.assign({},data.mastery);
+let selected=0, session=null, courseScreen="map";
+const courseText=(ja,zh,en)=>({ja,zh,en})[lang];
+const lessonText=(ja,zh)=>lang==="zh"?zh:ja;
+const completed=()=>lessons.filter((_,i)=>mastery[i]).length;
+
+function control(label,action,cls="cta alt"){
+  const btn=make("button",label,cls);
+  btn.type="button";
+  btn.onclick=action;
+  return btn;
+}
+function refreshBrand(){toggle7();
+ $('hubBack').textContent=courseText('ゲーム一覧','游戏大厅','All games');
+  $("bsbrand").src=art.LOGO;
+
+  $("learnbtn").textContent=courseText("学習マップ","等级课程","Level course");
+  $("freebtn").textContent=courseText("自由練習","自由练习","Free play");
+  $("librarybtn").textContent=courseText("コード図鑑","和弦图鉴","Chord library");
+}
+function goCourse(screen){clearInterval(interval);clearTimeout(advanceTimer);
+  courseScreen=screen;
+  show("course");
+  renderCourse();
+}
+const diagramSpecs=[
+  {label:["標準チューニング・低音 → 高音","标准调弦・低音 → 高音"], head:["低音","", "", "", "高音"],
+   rows:[["4弦 / 四弦",["—","E","A","D","G"],[1]],["5弦 / 五弦",["B","E","A","D","G"],[0]]]},
+  {label:["E弦の指板・1フレット進むと半音上がる","E弦指板・每前进一品升高半音"],head:["0","1","2","3","4","5","…","12"],
+   rows:[["E",["E","F","F♯","G","G♯","A","…","E"],[0,1,7]]]},
+  {label:["4/4の1小節・すべて八分音符に分けた場合","4/4一小节・每拍分成两个八分音符"],head:["1","&","2","&","3","&","4","&"],
+   rows:[["♩",["1","—","2","—","3","—","4","—"],[0,2,4,6]],["♪",["●","●","●","●","●","●","●","●"],[]],["♩ / 休",["音","—","休","—","音","—","音","—"],[2,3]]]},
+  {label:["Cを根音にした半音の距離","以C为根音的半音距离"],head:["0","+2","+4","+5","+7","+9","+11","+12"],
+   rows:[["C",["C","D","E","F","G","A","B","C"],[0,4,7]]]},
+  {label:["CとCm・3度だけが半音変わる","C和Cm・只有三音变化半音"],head:["R","3 / ♭3","5"],
+   rows:[["C",["C","E","G"],[1]],["Cm",["C","E♭","G"],[1]]]},
+  {label:["同じ7音でも、音階の出発点が変わる","使用同样的7个音，但音阶的起点不同"],head:["1","2","3","4","5","6","7","8"],
+   rows:[["C major",["C","D","E","F","G","A","B","C"],[0,7]],["A minor",["A","B","C","D","E","F","G","A"],[0,7]]]},
+  {label:["3度と7度の組み合わせを見る","对比三音和七音的组合"],head:["R","3 / ♭3","5","7 / ♭7"],
+   rows:[["Cmaj7",["C","E","G","B"],[1,3]],["C7",["C","E","G","B♭"],[1,3]],["Cm7",["C","E♭","G","B♭"],[1,3]]]},
+  {label:["「2の裏」で発音し、3拍目をまたいで延ばす","在第2拍反拍起音，延续跨过第3拍"],head:["1","&","2","&","3","&","4","&"],
+   rows:[["拍 / 拍点",["●","·","●","·","●","·","●","·"],[0,2,4,6]],["音",["·","·","·","▶","━","·","·","·"],[3,4]]]},
+  {label:["1小節ごとのコードと、小節の頭で弾く根音","每小节的和弦与小节开头弹奏的根音"],head:["1","2","3","4"],
+   rows:[["コード / 和弦",["C","Am","F","G"],[]],["根音",["C","A","F","G"],[0,1,2,3]]],
+   },
+  {label:["Dmの小節で弾く音を決める","确定 Dm 小节的低音"],head:["1","2","3","4"],rows:[["Dm",["D","—","—","—"],[0]],["A弦",["5","—","—","—"],[0]]]}
+];
+function lessonDiagram(i){
+  const spec=diagramSpecs[i];
+  const fig=make("figure",undefined,"lessonDiagram");
+  const caption=make("figcaption",lessonText(...spec.label));
+  const table=make("table",undefined,"lessonTable");
+  const top=make("tr");
+  const rowLabel=make("th",lessonText("項目","项目"));rowLabel.scope="col";top.append(rowLabel);
+  for(const value of spec.head){
+    const cell=make("th",({低音:lessonText("低音","低音"),高音:lessonText("高音","高音")})[value]??value);
+    cell.scope="col";top.append(cell);
+  }
+  const thead=make("thead");thead.append(top);table.append(thead);
+  const body=make("tbody");
+  for(const [label,values,highlights] of spec.rows){
+    const row=make("tr");
+    const h=make("th",label.includes(" / ")?lessonText(...label.split(" / ")):label);h.scope="row";row.append(h);
+    values.forEach((s,j)=>row.append(make("td",lang==="zh"&&s==="休"?"休":s,highlights.includes(j)?"marked":"")));
+    body.append(row);
+  }
+  table.append(body);
+  const scroll=make("div",undefined,"diagramScroll");scroll.append(table);
+  fig.append(caption,scroll);
+  if(spec.extra)fig.append(make("p",spec.extra[0]+"  ·  "+lessonText(spec.extra[1],spec.extra[2]),"diagramExtra"));
+  return fig;
+}
+
+const reasons=[["一番太い弦から E・A・D・G。最も低いのは太いE弦。", "从粗到细是 E、A、D、G，最粗的 E 弦最低。"], ["低音側に1本足すので、Eより完全4度低いBが加わる。", "低音端增加比 E 低纯四度的 B 弦。"], ["E・A・D・Gを順にたどると、Aの次はD。", "按 E、A、D、G 排列，A 后面是 D。"], ["EとFの間には別の音がない。1フレット進むだけでF。", "E 与 F 相邻，升一品就到 F。"], ["12フレットは12半音上。高さは変わっても音名は同じA。", "升12品就是高八度，音名仍是 A。"], ["Dから1フレットでD♯、もう1つでE。", "从 D 升一品是 D♯，再升一品是 E。"], ["下の4は四分音符が単位、上の4はそれが4つ入るという意味。", "分母4表示四分音符为一拍，分子4表示每小节四拍。"], ["八分音符は四分音符の半分の長さ。2つで1拍。", "八分音符的时值是四分音符的一半，两个合为一拍。"], ["四分音符が1拍のとき、四分休符も同じ長さだけ休む。", "四分音符为一拍时，四分休止符也占一拍。"], ["Cを1としてC・D・E・F・G。Gは7半音上の完全5度。", "从 C 数 C、D、E、F、G。G 高七个半音，是纯五度。"], ["DmのDが根音。mはマイナーを表す。", "Dm 中的 D 是根音，m 表示小三和弦。"], ["同じ弦の開放と12フレットの距離が1オクターブ。", "同一根弦从空弦到第12品正好一个八度。"], ["Cから4半音上が長3度のE。E♭だと3半音で短3度。", "C 上行四个半音是大三度 E，三个半音是小三度 E♭。"], ["Cから3半音上がE♭。Eより半音低くなる。", "C 上行三个半音到 E♭，比 E 低半音。"], ["C・E・GとC・E♭・Gの違いは真ん中の3度だけ。", "C、E、G 和 C、E♭、G 只有三音不同。"], ["Cを1としてD、E、Fと数える。Gは5番目。", "从 C 开始数到 D、E、F，G 是第五级。"], ["A・B・Cと数える。C♯にすると長3度になる。", "从 A 数到 B、C。换成 C♯ 就是大三度。"], ["白鍵の音だけをAから並べるとAナチュラルマイナー。", "从 A 开始依次排列白键，就是 A 自然小调。"], ["C7は短7度。上のCから全音下のB♭を使う。", "C7 用小七度，比高八度 C 低全音，即 B♭。"], ["maj7は長7度。上のCの半音下がB。", "maj7 表示大七度，比高八度 C 低半音，即 B。"], ["mは短3度の印。C7のEを半音下げてE♭にする。", "m 表示小三度，将 C7 的 E 降半音到 E♭。"], ["「2・と・3」の真ん中が2拍目の裏。", "“2、和、3”中间的“和”是第二拍的反拍。"], ["「1」「と」「2」「と」の各位置に1音ずつ入る。", "“1、和、2、和”每个位置各一个音。"], ["弱い位置から強い位置へ音を延ばすと、拍の頭に新しい音を置かずに強調できる。", "从弱位延续到强位，强位不重新起音，形成切分。"], ["2番目はAm。mを除いたAが根音。", "第二个和弦是 Am，根音是 A。"], ["Cメジャーの第5音はG。その上に作る四和音がG7。", "C 大调第五级是 G，构成的七和弦是 G7。"], ["BとCは隣同士。B♭からCまでは全音になる。", "B 与 C 相隔半音，B♭ 与 C 相隔全音。"], ["Gの1オクターブ上から全音下げるとF。F♯は長7度。", "高八度 G 下行全音是 F，F♯ 是大七度。"], ["BとCの間に別の音はない。C♯はBから全音上。", "B 与 C 相邻，C♯ 比 B 高全音。"], ["Fm7はF・A♭・C・E♭。Fから7半音上のCが完全5度。", "Fm7 包含 F、A♭、C、E♭，C 比 F 高七个半音，是纯五度。"]];
+const extraQuiz=[["標準4弦で一番高い開放弦は？", "标准四弦最高的空弦音是？", "G", "A", "E", "D"], ["E弦の3フレットは？", "E 弦第3品是？", "G", "F", "A", "G♯"], ["4/4の1小節に八分音符はいくつ入る？", "4/4 一小节能容纳几个八分音符？", "8", "4", "6", "16"], ["完全5度は何半音？", "纯五度相隔几个半音？", "7", "5", "4", "12"], ["CとCmに共通する完全5度は？", "C 和 Cm 共有的纯五度音是？", "G", "E", "E♭", "F"], ["Aナチュラルマイナーの第5音は？", "A 自然小调的第五级音是？", "E", "F", "G", "D"], ["C7とCm7に共通する7度音は？", "C7 与 Cm7 共有的七音是？", "B♭", "B", "C", "E♭"], ["「3と」で音を出した直後の拍の頭は？", "在“3 和”的“和”起音，下一拍是？", "4", "1", "2", "3"], ["C–Am–F–G の3番目のルートは？", "C–Am–F–G 的第三个根音是？", "F", "A", "C", "G"], ["G7のFを半音下げてCmaj7の3度へ。何の音？", "G7 的 F 下行半音到 Cmaj7 的三音，是哪个音？", "E", "G", "D", "B"]];
+reasons.push(...[["低い方からE・A・D・G。細い1弦がG。", "从低到高为 E、A、D、G，最细的第一弦是 G。"], ["開放のEからF、F♯、Gと3つ進む。", "从 E 向上数三品，F、F♯、G。"], ["1拍あたり2つ。4拍で2×4＝8。", "每拍两个，四拍共八个。"], ["CとGの距離は7半音。度数と半音数は違う単位。", "C 到 G 为七个半音，度数与半音数不同。"], ["3度が変わっても5度のGは共通。", "三音改变，五音仍是 G。"], ["AからA・B・C・D・Eと数える。", "从 A 数到 A、B、C、D、E。"], ["どちらも短7度を使う。違うのは3度。", "两者都用小七度，区别在三音。"], ["3拍目の裏は3拍目と4拍目の間。", "第三拍的反拍在第三拍和第四拍之间。"], ["3つ目はF。コード記号の先頭が根音。", "第三个和弦为 F，根音是 F。"], ["Fの半音下はE。Cから長3度上の音。", "F 降半音到 E，是 C 的大三度。"]]);
+const chapterOf=k=>k>=30?k-30:Math.floor(k/3);
+const L=lessonText, qs=Array.from({length:40},(_,i)=>i);
+const profile=data.quest??={coins:0,miss:[],owned:[0],skin:0};
+const Q=k=>k>=30?extraQuiz[k-30]:lessons[chapterOf(k)][5][k%3], title=i=>L(...lessons[i]),xp=()=>completed()*100;
+const rankName=()=>profile.boss?'HEADLINER':completed()>=8?'SESSION PLAYER':completed()>=5?'BAND MEMBER':completed()>=2?'ROOKIE':'STARTER';
+const skins=['SUNSET','LAGOON','VIOLET','GOLD'];
+const stage=()=>completed()<3?L('練習室','练习室'):completed()<7?L('リハーサル','排练厅'):profile.boss?L('フェス','音乐节'):L('ライブハウス','现场舞台');
+const current=()=>profile.target??Math.max(0,lessons.findIndex((_,i)=>!mastery[i]));
+function openLesson(i){selected=i;page7=Math.max(0,[0,1,2].findIndex(p=>!profile.stamps[i*3+p]));answer7=null;goCourse('lesson')}
+function round(mode,keys){
+ session={mode,keys,index:0,score:0,answer:null,wrong:[],gain:0,options:keys.map(k=>shuffle(Q(k).slice(2)))};
+ goCourse('quiz')
+}
+function chapter(i){return shuffle([3*i,3*i+1,3*i+2,30+i]).slice(0,3)}
+function hero(){
+ const h=make('div',undefined,'summit'),info=make('div'),pic=make('img');
+ pic.src='quest-v08/hero.webp';pic.alt='小马贝';
+ const meter=make('div',undefined,'gauge'),fill=make('div');fill.style.width=completed()*10+'%';meter.append(fill);
+ info.append(make('b','BASS SHOW   /   QUEST   v0.9','eyebrow'),make('h1',L('ベーシストクエスト','贝斯冒险')),make('strong',rankName()+'   ·   '+stage()),meter,make('div',xp()+' XP    /    1,000    ·    '+profile.coins+' COIN','balance'));
+ h.className+=' stage'+(profile.boss?3:completed()>=7?2:completed()>=3?1:0);h.append(info,pic);return h
+}
+let toneCtx,voice;
+const samples=new Map();
+function pluck(n,pick){
+ const rate=32000,f=440*2**((n-69)/12),len=Math.floor(rate*(pick?2.1:2.7)),a=new Float32Array(len);
+ // Standing modes, plucking point and pickup position, with increasing loss at high partials.
+ for(let k=1;k<=Math.min(46,Math.floor(6200/f));k++){
+  const w=2*Math.PI*f*k*Math.sqrt(1+0.000044*(k*k-1))/rate;
+  const pickup=Math.sin(Math.PI*k*.214)+.18*Math.sin(Math.PI*k*.088);
+  let amp=Math.sin(Math.PI*k*(pick?.105:.179))*pickup/Math.pow(k,pick?.93:1.13);
+  const decay=Math.exp(-(1.34+.105*k+.024*k*k+(pick?.44:0))/rate);
+  let u=0,v=1,si=Math.sin(w),co=Math.cos(w);
+  for(let j=0;j<len&&Math.abs(amp)>.000018;j++){
+   a[j]+=u*amp;const z=u*co+v*si;v=v*co-u*si;u=z;amp*=decay
+  }
+ }
+ let seed=n*127+97,low=0,body=0,pk=.001;
+ for(let j=0;j<len;j++){
+  const t=j/rate;
+  seed=seed*16807%2147483647;low+=.39*(seed/1073741824-1-low);body+=.07*(low-body);
+  const click=(low-body)*(pick?.21:.082)*Math.exp(-t*105);
+  const thump=.067*Math.sin(6.283*(95*t+.55*(1-Math.exp(-t*85))))*Math.exp(-t*37);
+  const x=(a[j]+click+thump)*(1-Math.exp(-t*(pick?2700:810)));
+  a[j]=Math.tanh(x*(pick?3.2:2.6))*Math.min(1,(len-j)/3000);pk=Math.max(pk,Math.abs(a[j]))
+ }
+ for(let j=0;j<len;j++)a[j]*=.70/pk;
+ return a
+}
+function sound(n,el){
+ try{
+ toneCtx??=new (window.AudioContext||window.webkitAudioContext)();toneCtx.resume();
+ const id=n+'-'+!!profile.pick;
+ if(!samples.has(id)){
+ const a=pluck(n,profile.pick),buf=toneCtx.createBuffer(1,a.length,32000);buf.getChannelData(0).set(a);
+ if(samples.size>=32)samples.delete(samples.keys().next().value);samples.set(id,buf)
+ }
+ const t=toneCtx.currentTime;
+ if(voice)voice.gain.setTargetAtTime(0,t,.009);
+ voice=toneCtx.createGain();voice.connect(toneCtx.destination);
+ const src=toneCtx.createBufferSource();src.buffer=samples.get(id);src.connect(voice);
+ src.playbackRate.setValueAtTime(1.012,t);src.playbackRate.setTargetAtTime(1,t,.024);src.start();
+ if(el){el.classList.add('lit');setTimeout(()=>el.classList.remove('lit'),400)}
+ return true
+ }catch{if(el)el.textContent=L('音声を再生できません','无法播放');return false}
+}
+const units=[[0,3],[3,7],[7,10]],unit=i=>i<3?0:i<7?1:2;
+function label6(j){return L('第'+(j+1)+'章','第'+(j+1)+'章')+'  '+[L('基礎を固める','打好基础'),L('コードを読む','理解和弦'),L('バンドで活かす','乐队实战')][j]}
+profile.ears??=[0,0,0];
+function prev6(){const d=new Date();d.setDate(d.getDate()-1);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function train6(){
+ if(profile.lastDate===today())return;
+ profile.streak=profile.lastDate===prev6()?profile.streak+1:1;profile.lastDate=today()
+}
+function toneBar(){
+ const row=make('div',undefined,'tone6');
+ row.append(make('b',L('ベース音色','贝斯音色')));
+ for(const pick of [false,true]){
+ const b=control(pick?L('ピック','拨片'):L('指弾き','指弹'),()=>{
+ profile.pick=pick;save();renderCourse();sound(33)
+ },!!profile.pick===pick?'plain active6':'plain');b.setAttribute('aria-pressed',String(!!profile.pick===pick));row.append(b)
+ }
+ return row
+}
+function earSets(){return [
+ [L('開放弦を聴き分ける','辨别空弦'),[28,33,38,43],['E','A','D','G'],L('太い4弦から順に、細い1弦へ。','从最粗的四弦到最细的一弦。')],
+ [L('CとCmの違い','辨别 C 与 Cm'),[36,39,40,43],['C','E♭','E','G'],L('CとGは共通。短3度のE♭と長3度のEに注目。','C 和 G 相同。注意小三度 E♭ 和大三度 E。')],
+ [L('G7からの解決','G7 的解决'),[35,36,40,41],['B','C','E','F'],L('BはCへ、FはEへ。半音の距離に耳をすませよう。','B 到 C，F 到 E。听辨半音的距离。')]
+]}
+let ear;
+function enterEar(j){
+ ear={j,keys:Array.from({length:5},()=>Math.floor(Math.random()*4)),i:0,hit:0,chain:0,best:0,choice:null,heard:false,gain:0};goCourse('ear')
+}
+function earPage(host){
+ const e=ear,j=e.j,[name,notes,labels,tip]=earSets()[j],key=e.keys[e.i];
+ host.append(make('h1',name),toneBar());
+ const box=make('div',undefined,'panel ear6');host.append(box);
+ if(e.i===5){
+ box.append(make('div',e.hit>=4?'★ LIVE CLEAR':'RETRY','eyebrow'),make('h2',e.hit+' / 5    ·    '+e.best+' COMBO'),make('p',L('自己ベスト ','个人最佳 ')+profile.ears[j]+' / 5'+(e.gain?'    +30 COIN':'')),control(L('もう一度','再来一次'),()=>enterEar(j),'cta'));
+ if(j<2)box.append(control(L('次の耳トレ','下个听力挑战'),()=>enterEar(j+1)));
+ return
+ }
+ box.append(make('b','EAR LIVE   '+(e.i+1)+' / 5    ·    '+e.chain+' COMBO','eyebrow'),make('p',tip));
+ const ref=make('div',undefined,'pads');
+ labels.forEach((v,i)=>{const b=control(v,()=>sound(notes[i],b),'plain');ref.append(b)});
+ box.append(make('small',L('見本を聴き比べよう  ·  低音から高音','试听参考音 · 由低到高')),ref,make('p',L('問題の音と同じ音名は？  5問中4問正解でクリア。','听到的是哪个音？5题答对4题通关。')));
+ const play=control('▶  '+L('問題の音を聴く','播放题目'),()=>{if(sound(notes[key],play)&&!e.heard){e.heard=true;renderCourse()}},'cta');box.append(play);
+ const ans=make('div',undefined,'answers earAnswers');
+ labels.forEach((v,i)=>{
+ const b=control(v,()=>{
+ if(!e.heard||e.choice!==null)return;e.choice=i;
+ verdict7(i===key);if(i===key){e.hit++;e.chain++;e.best=Math.max(e.best,e.chain)}else e.chain=0;
+ if(e.i===4){if(e.hit>=4&&profile.ears[j]<4){profile.coins+=30;e.gain=30}profile.ears[j]=Math.max(profile.ears[j],e.hit);train6();save()}
+ renderCourse()
+ },'cta alt');
+ b.disabled=!e.heard||e.choice!==null;if(e.choice!==null&&i===key)b.classList.add('answerRight');else if(e.choice===i)b.classList.add('answerWrong');ans.append(b)
+ });box.append(ans);
+ if(e.choice!==null){
+ box.append(make('p',(e.choice===key?L('正解！ ','正确！ '):L('正解は ','正确答案 '))+labels[key]+(e.choice===key?'':L('　選んだ音との差は',' 与所选音相差')+Math.abs(notes[e.choice]-notes[key])+L('半音','个半音'))),control(e.i===4?L('結果を見る','查看结果'):L('次へ','继续'),()=>{e.choice=null;e.heard=false;e.i++;goCourse('ear')},'cta'))
+ }
+}
+Q(25).splice(0,6,...["C–Am–F–G の最後のルートは？", "C–Am–F–G 最后一个根音是？", "G", "C", "A", "F"]);reasons[25]=["最後はG。E弦3フレットで弾けます。", "最后是 G，在 E 弦3品。"];
+Q(26).splice(0,6,...["AmからFに変わったら、どのルートを弾く？", "从 Am 换到 F，弹哪个根音？", "F", "A", "C", "G"]);reasons[26]=["次のコードFの先頭の文字を読みます。", "读下一个和弦 F 的首字母。"];
+Q(27).splice(0,6,...["Dmで最初にルートを弾く。どの音？", "Dm 的根音是哪一个？", "D", "F", "A", "C"]);reasons[27]=["Dが根音。mはマイナーの印です。", "D 是根音，m 表示小三和弦。"];
+Q(28).splice(0,6,...["A弦のどこでDを弾ける？（0〜12フレット）", "A 弦0到12品间，第几品是 D？", "5", "3", "7", "9"]);reasons[28]=["AからA♯、B、C、C♯、Dと半音5つです。", "从 A 到 D 是五个半音。"];
+Q(29).splice(0,6,...["小節の頭に1回だけ弾くなら何拍目？", "只在小节开头弹一次，是第几拍？", "1", "2", "3", "4"]);reasons[29]=["小節が始まる1拍目にルートを置きます。", "根音落在小节的第1拍。"];
+Q(39).splice(0,6,...["D弦の開放と同じ高さの音は？", "哪一个音与 D 弦空弦同高？", "A弦5F / A弦5品", "E弦3F / E弦3品", "A弦3F / A弦3品", "G弦2F / G弦2品"]);reasons[39]=["標準チューニングではA弦5フレットがD弦開放と同じ高さです。", "标准调弦下 A 弦5品与 D 弦空弦同高。"];
+const steps7=[[0, "いちばん太い弦を探す", "找到最粗的弦", "フレットは指板に並ぶ金属の仕切り。左手でどこも押さえずに鳴らす音を「開放弦」と呼び、図では0と書きます。標準4弦ベースのいちばん太い4弦は、開放で低いE（ミ）が鳴ります。", "指板上的金属条叫品丝。不按弦弹出的音叫空弦音，图中记作0。标准四弦贝斯最粗的第4弦是低音 E。", [28]], [2, "4本の弦を順番に聴く", "依次听四根弦", "低い方から4弦E、3弦A、2弦D、1弦G。指板図では太い弦が下、細い弦が上です。左端の0を下から順に押してみましょう。", "由低到高是4弦 E、3弦 A、2弦 D、1弦 G。图中粗弦在下，从下往上点第0品。", [28, 33, 38, 43]], [1, "5弦になると？", "加上第5弦", "よく使われる5弦ベースは、4弦のEよりさらに低いBを足したもの。上の4本は同じです。まずは開放音の並びを覚え、チューナーで音名を合わせます。", "常见五弦贝斯增加一根比 E 更低的 B 弦，其余四弦不变。先记住顺序，再用调音器校准。", [23, 28, 33, 38, 43]], [3, "半音は1フレット", "半音就是一品", "同じ弦を右へ1フレット進むと半音高くなります。Eの次はすぐF、Bの次はすぐC。この2組の間には別の音が入りません。E弦の0と1を比べましょう。", "同一弦向右一品升半音。E 到 F、B 到 C 都只隔一品。先比较 E 弦的0品和1品。", [28, 29]], [5, "全音は半音2つ", "全音等于两个半音", "FからGは、F → F♯ → Gの2フレット。これが全音です。♯は半音上、♭は半音下。F♯とG♭はこの指板では同じ位置です。D弦でもD → D♯ → Eの2歩を試しましょう。", "F 到 G 经过 F♯，两品合为一个全音。♯升半音，♭降半音。F♯ 与 G♭ 同品。也试试 D 弦的 D、D♯、E。", [38, 39, 40]], [4, "12フレットで一周", "十二品高一个八度", "開放の0から12までの移動は12回。半音12個分で1オクターブ上がり、同じ音名に戻ります。E弦なら0と12はどちらもE。A弦でも同じ仕組みです。", "从0品到12品共走12步，即十二个半音。音名相同，音高升了一个八度。E 弦如此，A 弦也一样。", [28, 40]], [6, "拍と小節を読む", "读懂拍和小节", "一定に刻む「1、2、3、4」の一つが1拍です。縦線で区切ったひとまとまりが小節。4/4は、下の4が「四分音符を1拍にする」、上の4が「1小節に4拍」を表します。", "均匀数 1、2、3、4，每个数字是一拍。小节线之间是一小节。4/4 下方的4表示四分音符为一拍，上方的4表示每小节四拍。", [33]], [7, "四分音符と八分音符", "四分音符和八分音符", "黒い丸と棒が四分音符（しぶおんぷ）。旗が1本付くと八分音符（はちぶおんぷ）で、長さは半分です。八分音符を2つ並べたときは旗を横棒でつなぐこともあります。「1・と」で1拍です。", "实心符头加符干是四分音符。多一条符尾是八分音符，时值减半。两个八分音符也可用横线连接起来。数“1、和”共一拍。", [33]], [8, "休むのもリズム", "休止也要数拍", "四分休符（しぶきゅうふ）は四分音符と同じ長さだけ休む印。4/4で2拍目が休符なら、弦の音を止め、心の中で「2」と数えて3で戻ります。", "四分休止符和四分音符等长。4/4 第2拍休止时，把弦止住，心里数2，到3再弹。", [33]], [10, "ルートはコード名の先頭", "根音看和弦名开头", "ルート（根音）はコードの土台。先頭のA〜Gを見て、直後の♯や♭も含めて読みます。DmはD、G7はG、B♭maj7はB♭。後ろのmや7はコードの種類です。", "根音是和弦的基础。读开头的 A 到 G 和紧跟的升降号。Dm 根音 D，G7 根音 G，B♭maj7 根音 B♭。后面的 m 或7表示和弦类型。", [38]], [9, "5度なのに7半音？", "为什么五度是七个半音？", "度数は出発音も1として音名を数えます。C・D・E・F・Gで5個。半音は音と音の間を数えます。全・全・半・全だから2＋2＋1＋2＝7。これがCからGへの完全5度です。", "度数从起音算1，C、D、E、F、G 一共五个音名。半音数的是间隔。全、全、半、全合计 2＋2＋1＋2＝7，所以 C 到 G 是纯五度。", [36, 38, 40, 41, 43]], [11, "8度とオクターブ", "八度和十二个半音", "Cから次のCまで、音名は両端を入れて8個。全・全・半・全・全・全・半で12半音です。A弦3フレットのCとG弦5フレットのCを比べましょう。", "从 C 到上方 C，含首尾共八个音名。全全半全全全半合计十二个半音。比较 A 弦3品和 G 弦5品。", [36, 48]], [12, "明るく感じる長3度", "明亮的大三度", "コードは音を重ねた響きです。CメジャーはC・E・G。Cの4半音上にあるEが長3度です。開放的で晴れたような印象になるか、3音を一緒に聴いてみましょう。", "和弦是多个音同时发声。C 大三和弦由 C、E、G 组成，E 比 C 高四个半音，是大三度。听听是否有明亮、开阔的感觉。", [36, 40, 43]], [13, "落ち着いて聴こえる短3度", "柔和的小三度", "CmはC・E♭・G。Eを1フレット下げて、Cから3半音上の短3度にします。少し暗く、切なく聴こえることがあります。CとGは動きません。", "Cm 是 C、E♭、G。把 E 降一品，就得到比 C 高三个半音的小三度 E♭。常有暗淡、忧郁的感觉，C 和 G 不变。", [36, 39, 43]], [14, "同じ土台で聴き比べる", "同一根音下对比", "CとCmを交互に聴き、真ん中の音だけに注目します。明るい・暗いは耳で覚えるヒント。速さや弾き方でも印象は変わるので、最後は3度の位置で確かめましょう。", "交替听 C 和 Cm，注意中间的三音。明暗只是听觉提示，速度和奏法也会影响感受。最后用三音的位置确认。", [36, 39, 40, 43]], [15, "Cから始まりCに帰る", "从 C 出发回到 C", "音を順に並べたものが音階（スケール）。CメジャーはCを1番目にして、全・全・半・全・全・全・半で上がります。4番目はF。最後のCで落ち着く感じを聴きましょう。", "音阶是依次排列的音。C 大调从 C 开始，按全全半全全全半上行，第4音是 F。听听最后回到 C 的稳定感。", [36, 38, 40, 41, 43, 45, 47, 48]], [16, "Aから始まりAに帰る", "从 A 出发回到 A", "AナチュラルマイナーはA・B・C・D・E・F・G・A。全・半・全・全・半・全・全の並びです。Aから3番目のCまでは短3度で、落ち着いた印象になりやすい音階です。", "A 自然小调为 A、B、C、D、E、F、G、A，按全半全全半全全排列。A 到第3音 C 是小三度，听感常较沉静。", [33, 35, 36, 38, 40, 41, 43, 45]], [17, "同じ7音、違う帰り先", "同样七个音，不同的归属", "この2つは同じ7種類の音を使います。音階の中心は主音（トニック）、コードの基準は根音（ルート）。最初の音だけで調が決まるわけではありません。最後にどの音で落ち着くかを聴き比べます。", "两者使用相同的七种音。音阶的中心叫主音，和弦的基础叫根音。调性不只由第一个音决定，比较最后落在哪个音上更稳定。", [36, 38, 40, 41, 43, 45, 47, 48]], [19, "Cmaj7の形", "Cmaj7 的指型", "C・E・Gに、次のCより半音低いBを足すとCmaj7です。A弦3のCを起点に、D弦2のE、D弦5のG、G弦4のBを順に探します。数字はフレットです。", "在 C、E、G 上加比高音 C 低半音的 B，得到 Cmaj7。依次找 A 弦3品、D 弦2品、D 弦5品和 G 弦4品。", [36, 40, 43, 47]], [18, "C7は7度を1つ下げる", "C7 的七音降一品", "Cmaj7のBを、G弦4フレットから3フレットのB♭へ。これでC7です。上のCから全音下が短7度。C・E・Gは同じ位置です。", "把 G 弦4品的 B 降到3品的 B♭ 就是 C7。它比高音 C 低全音，是小七度。C、E、G 不动。", [36, 40, 43, 46]], [20, "Cm7は3度も1つ下げる", "Cm7 再降低三音", "C7のEをD弦2フレットから1フレットのE♭に下げます。C・E♭・G・B♭でCm7。4音を同時に押さえる必要はありません。指板上で順に鳴らしましょう。", "把 C7 的 E 从 D 弦2品降至1品 E♭。C、E♭、G、B♭ 构成 Cm7。不必同时按四音，依次弹即可。", [36, 39, 43, 46]], [22, "1拍を2つに分ける", "一拍分成两半", "4/4で「1と2と3と4と」と数えます。数字と「と」は同じ間隔。「1と2と」だけなら八分音符4つ分です。", "4/4 数“1 和 2 和 3 和 4 和”。每个位置等长，前两拍共四个八分音符。", [33]], [21, "裏拍を見つける", "找到反拍", "数字の位置を表拍、その間の「と」を裏拍と呼びます。下の & が「と」です。「2と」の「と」は2と3のちょうど真ん中です。", "数字是正拍，中间的“和”是反拍。图中的 & 表示“和”。第二拍的反拍在2与3正中间。", [33]], [23, "音を次の拍まで伸ばす", "把声音延续到下一拍", "2の裏で弾き始め、3の頭では弾き直さず音を伸ばします。強調される場所がずれるのがシンコペーション（切分）の一例です。", "在第二拍反拍起音，到第3拍不重弹而继续保持。这种重音的移位就是切分的一种。", [33]], [24, "コード進行は順番のこと", "和弦进行就是和弦的顺序", "コードが時間とともに入れ替わる順番がコード進行です。まずは1小節に1つ、C、Am、F、Gと左から読みます。2番目のAmの土台はAです。", "和弦随时间变化的顺序叫和弦进行。这里每小节一个，从左到右读 C、Am、F、G。第二个 Am 的根音是 A。", [36, 33, 29, 31]], [38, "小節の頭にルートを置く", "每小节第1拍弹根音", "各小節の1拍目だけ弾きます。CならA弦3、AmならA弦0、FならE弦1、GならE弦3です。小節が変わる前に次の場所を目で探しましょう。", "只弹每小节第1拍。C 在 A 弦3品，Am 在 A 弦0品，F 在 E 弦1品，G 在 E 弦3品。提前找到下一个位置。", [36, 33, 29, 31]], [25, "コードが変わっても慌てない", "提前准备换和弦", "「1、2、3、4」と数え、4で次のルートを準備します。最後の小節はG。次に先頭へ戻るならA弦3のCに移ります。", "数到4时准备下个根音。最后一小节是 G。如果反复，就回到 A 弦3品的 C。", [36, 33, 29, 31]], [27, "まず音名を決める", "先确定音名", "ここは初級の総復習です。ゴールはコード譜を見て、最初に弾く音と場所、タイミングを自分で選ぶこと。例はDmです。先頭がDなのでルートはDです。", "本课复习初级知识。目标是从和弦谱找出起始音、位置和时机。以 Dm 为例，开头是 D，所以根音为 D。", [38, 41, 45]], [28, "次に弾く場所を探す", "再找指板位置", "DはD弦の開放だけでなく、A弦5フレットでも弾けます。Aから半音5つ上がるとD。同じ高さの音を別の弦で出せるのがベースの特徴です。", "D 可以用 D 弦空弦，也可以用 A 弦5品。从 A 升五个半音就是 D。不同弦也可以弹相同高度的音。", [38]], [29, "最後に弾くタイミング", "最后确定起音时机", "4/4で「各小節の頭にルートを1回」の合図なら、Dmの小節の1拍目にDを弾きます。2、3、4を数え、次の小節に備えます。これで初めての伴奏ができます。", "在4/4中，若要求每小节开头弹一次根音，Dm 小节的第1拍就弹 D。数完2、3、4，准备下一小节。", [38]]];
+let page7=0,answer7=null,playing7=[],lights7=[];
+profile.stamps??={};
+function stop7(){
+ for(const n of playing7)try{n.stop()}catch{}
+ playing7=[];lights7.forEach(clearTimeout);lights7=[];
+ document.querySelectorAll('.beat7').forEach(el=>el.classList.remove('beat7'))
+}
+function context7(){
+ toneCtx??=new (window.AudioContext||window.webkitAudioContext)();toneCtx.resume();return toneCtx
+}
+function fx7(kind){
+ if(profile.quiet)return;
+ try{
+ const ctx=context7(),osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime;
+ const [a,b,d,v]=kind==='ok'?[700,1450,.16,.065]:kind==='bad'?[280,112,.17,.085]:[620,340,.032,.04];
+ osc.type=kind==='bad'?'triangle':'sine';osc.frequency.setValueAtTime(a,t);osc.frequency.exponentialRampToValueAtTime(b,t+d*.52);
+ gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(v,t+.004);gain.gain.exponentialRampToValueAtTime(.0001,t+d);
+ osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+d)
+ }catch{}
+}
+const verdict7=ok=>fx7(ok?'ok':'bad');
+function toggle7(){
+ const b=$('sfx7');b.textContent=L('効果音 ','音效 ')+(profile.quiet?'OFF':'ON');b.setAttribute('aria-pressed',String(!profile.quiet));
+ b.onclick=()=>{profile.quiet=!profile.quiet;toggle7();save();fx7()}
+}
+if(document.addEventListener)document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b||b.disabled)return;
+ stop7();
+ if(!b.closest('.answers,.tone6,.pads,.neck7,.music7,.test7,#sfx7,.ear6>.cta')&&!b.classList.contains('position'))fx7()
+},true);
+const natural7='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ');
+const note7=(n,flat=false)=>flat?['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'][n%12]:natural7[n%12];
+function play7(events,host){
+ stop7();
+ try{
+ const c=context7();
+ const clips=events.map(([n])=>{
+ if(!n)return;
+ const key=n+'-'+!!profile.pick;
+ if(!samples.has(key)){const a=pluck(n,profile.pick),buf=c.createBuffer(1,a.length,32000);buf.getChannelData(0).set(a);samples.set(key,buf)}
+ return samples.get(key)
+ });
+ const t=c.currentTime+.035;
+ events.forEach(([n,start,len,index,amp=1],i)=>{
+ if(n){
+ const src=c.createBufferSource(),g=c.createGain();src.buffer=clips[i];src.connect(g);g.connect(c.destination);
+ g.gain.setValueAtTime(amp,t+start);g.gain.setTargetAtTime(0,t+start+len-.055,.012);src.start(t+start);src.stop(t+start+len);playing7.push(src)
+ }
+ if(index!==undefined&&host.querySelectorAll){
+ const cells=host.querySelectorAll('[data-beat="'+index+'"]');
+ lights7.push(setTimeout(()=>cells.forEach(x=>x.classList.add('beat7')),35+start*1000),setTimeout(()=>cells.forEach(x=>x.classList.remove('beat7')),35+(start+len)*1000))
+ }
+ })
+ }catch{host.append(make('p',L('このブラウザでは再生できません。','此浏览器无法播放。')))}
+}
+function player7(host,items){
+ const bar=make('div',undefined,'music7');
+ items.forEach(([label,seq])=>bar.append(control('▶ '+label,()=>play7(seq,host),'plain')));
+ bar.append(control(L('■ 停止','■ 停止'),()=>{stop7();fx7()},'plain'));host.append(bar)
+}
+function neck7(i,ns,root){
+ const wrap=make('div',undefined,'neck7'),scroll=make('div',undefined,'rail7'),grid=make('div',undefined,'strings7');
+ const low=i===0&&ns.includes(23)?[43,38,33,28,23]:[43,38,33,28];
+ const read=make('div',L('丸い印が例の位置。どの音もタップで試せます。','圆点标出示范位置，点按任意音试听。'),'read7');
+ const flat=[4,6].includes(i);
+ grid.append(make('span',L('弦','弦')));for(let f=0;f<=12;f++)grid.append(make('span',f,f===12?'end7':''));
+ low.forEach((n,s)=>{
+ grid.append(make('b',s+1+' '+note7(n)));
+ for(let f=0;f<=12;f++){
+ const m=n+f,name=note7(m,flat);
+ let hit=ns.includes(m)&&f<=5;
+ if(i===1)hit=s===3||ns.includes(m)&&(f<=2||f===12);
+ else if(i===0)hit=f===0&&ns.includes(m);
+ else if(i===8)hit=ns.includes(m)&&f<=3;
+ else if(i===3&&ns.length===5)hit=n===33&&ns.includes(m);
+ else if(i===6)hit=[[33,3],[38,1],[38,2],[38,5],[43,3],[43,4]].some(([a,b])=>a===n&&b===f)&&ns.includes(m);
+ else if(i===5)hit=ns.includes(m)&&f<=5&&!(f===0&&[38,43].includes(m));
+ else if(i===9&&m===38)hit=[0,5].includes(f);
+ else if(f===0&&m===43&&[3,4].includes(i))hit=false;
+ const caption=L((s+1)+'弦 '+(f?f+'フレット':'開放'),(s+1)+'弦 '+(f?f+'品':'空弦'))+' · '+name;
+ const b=control(name,()=>{read.textContent=caption+(f?'   /   +'+f+L('半音','半音'):'');sound(m,b)},hit?'spot7'+(m===root?' root7':''):'');
+ b.setAttribute('aria-label',caption);if(hit||(i===5&&f<=5&&[33,35,36,38,40,41,43,45,47,48].includes(m)&&!(f===0&&[38,43].includes(m))))b.dataset.beat=m;grid.append(b)
+ }
+ });
+ scroll.append(grid);wrap.append(make('b',L('指板で探す  ·  0は開放弦','在指板上找音 · 0 是空弦')),read,scroll,make('small',L('下が太い弦。横にスクロールすると12フレットまで見えます。','下方是粗弦，横向滑动可看到第12品。')));return wrap
+}
+function strip7(host,ns,caption,mode=''){
+ host.append(make('b',caption));const rail=make('div',undefined,'rail7'),r=make('div',undefined,'strip7');
+ ns.forEach((n,i)=>{
+ if(i){let gap=n-ns[i-1];r.append(make('small',gap===2?L('全 2','全 2'):gap===1?L('半 1','半 1'):'+'+gap,'gap7'))}
+ const cell=make('span',note7(n,mode==='flat'));cell.dataset.beat=n;
+ cell.append(make('small',mode==='degree'?(i+1)+L('度','度'):'+'+(n-ns[0])));r.append(cell)
+ });rail.append(r);host.append(rail)
+}
+function rhythm7(d,j){
+ const count=make('div',undefined,'pulse7');
+ '1&2&3&4&'.split('').forEach((v,i)=>{const el=make('b',v);el.dataset.beat=i;count.append(el)});
+ d.append(count);
+ const row=(label,slots)=>{
+ const r=make('div',undefined,'pulse7');
+ for(let i=0;i<8;i++){
+ const x=make('span',slots[i]);if(['♩','♪','休'].includes(slots[i])&&document.createElementNS){
+ const path=slots[i]==='休'?'M8 1 L18 10 L12 16 L18 24 Q7 20 13 32 Q1 23 11 20 L14 21 L7 14 L13 8 Z':'M16 3 V25 C15 31 3 33 4 27 C4 23 10 21 14 22 V3 Z'+(slots[i]==='♪'?' M15 3 Q17 8 21 11 Q25 15 20 22 Q22 15 15 13 Z':'');
+ x.innerHTML='<svg aria-hidden="true" width="24" height="34" viewBox="0 0 24 34"><path fill="currentColor" d="'+path+'"/></svg>';x.setAttribute('aria-label',slots[i])}x.dataset.beat=i;r.append(x)
+ }d.append(r,make('small',label))
+ };
+ const q=['♩','─','♩','─','♩','─','♩','─'],eight=Array(8).fill('♪');
+ row(L('四分音符 × 4  ／  1・2・3・4','四分音符 × 4'),q);
+ row(L('八分音符 × 8  ／  1と2と3と4と','八分音符 × 8'),eight);
+ const rest=[33,0,0,0,33,0,33,0],sync=[33,0,33,33,0,0,33,0];
+ if(j===8)row(L('四分休符  ／  2拍目は無音','四分休止符 · 第2拍无声'),['♩','─','休','─','♩','─','♩','─']);
+ if(j>=21)row(L('2の裏から3の頭まで伸ばす','第二拍反拍延续到第三拍'),['●','─','●','●','─','休','●','─']);
+ const beats=(arr)=>arr.map((n,i)=>[n,i*.375,.375,i,.8]);
+ const quarter=[33,0,33,0,33,0,33,0];
+ function bar(arr){return beats(arr.map(()=>0)).concat(arr.flatMap((n,i)=>n?[[n,i*.375,arr[i+1]||i===7?.35:.72,undefined,.82]]:[]))}
+ player7(d,[[L('四分','四分'),bar(quarter)],[L('八分','八分'),bar(Array(8).fill(33))],j>=21?[L('切分','切分'),bar(sync)]:[L('2拍目を休む','第2拍休止'),bar(rest)]]);
+ d.append(make('small',L('80 BPM。線は音を保つ時間。点灯するマスを見て手拍子してみよう。','80 BPM。横线表示保持，看亮格拍手。')))
+}
+function visual7(i,j,ns){
+ const d=make('div',undefined,'demo7'),chord=notes=>notes.map(n=>[n,0,1.8,n,.42]),scale=notes=>notes.map((n,k)=>[n,k*.54,k===7?1.25:.51,n]);
+ const major=[36,38,40,41,43,45,47,48],minor=[33,35,36,38,40,41,43,45];
+ d.append(toneBar());
+ if(i===1){
+ strip7(d,[28,29,31,33,35,36,38,40],L('E弦の音名と移動距離（＋はフレット数）','E 弦音名和距离（＋表示品数）'));
+ d.append(make('p',L('半・全・全・全・半・全・全 ＝ 1＋2＋2＋2＋1＋2＋2 ＝ 12半音。','半全全全半全全 ＝ 1＋2＋2＋2＋1＋2＋2 ＝ 12半音。')));
+ }
+ if(i===2||i===7)rhythm7(d,j);
+ if(i===3&&j!==9){
+ strip7(d,j===10?major.slice(0,5):major,L('上は音名、下は度数。間の数字は半音数。','上为音名，下为度数，中间为半音数。'),'degree');
+ d.append(make('p',j===10?'C → D → E → F → G    /    2 + 2 + 1 + 2 = 7':'C → C    /    2 + 2 + 1 + 2 + 2 + 2 + 1 = 12','sum7'))
+ }
+ if(i===3&&j===9)d.append(make('p','Dm   →   D      /      G7   →   G      /      B♭maj7   →   B♭','sum7'));
+ if(i===4){
+ d.append(lessonDiagram(4));player7(d,[['C  ·  C E G',chord([36,40,43])],['Cm  ·  C E♭ G',chord([36,39,43])]]);
+ }
+ if(i===5){
+ d.append(make('p',L('全＝2半音、半＝1半音。＋はそれぞれの主音からの半音数です。','全为两个半音，半为一个半音。＋表示距各自主音的半音数。')));strip7(d,major,'C major');strip7(d,minor,'A natural minor');
+ player7(d,[[L('Cメジャー','C 大调'),scale(major)],[L('Aナチュラルマイナー','A 自然小调'),scale(minor)]])
+ }
+ if(i===6){d.append(make('p',L('Rはルート、3・5・7はルートから数えた度数。♭はその音を半音下げる印です。','R 是根音，3、5、7 是从根音数起的度数，♭ 表示降低半音。')));d.append(lessonDiagram(6),make('p',ns.map((m,k)=>[['R','3','5','7'],['R','3','5','♭7'],['R','♭3','5','♭7']][j-18][k]+' = '+note7(m,true)).join('　'),'sum7'))}
+ if(i===8)d.append(lessonDiagram(8));
+ if(i===9)d.append(make('p',L('Dm   ／   1拍目 D　 2　 3　 4','Dm   ／   第1拍 D　 2　 3　 4'),'sum7'));
+ if(i===3&&j===10)d.append(make('small',L('A弦3フレットのCから10フレットのGまで、同じ弦で右へ7つ。','从 A 弦3品 C 到10品 G，向右七品。')));
+ d.append(neck7(i,ns,ns[0]));
+ return d
+}
+function lesson7(d,again){
+ const j=selected*3+page7,[key,ja,zh,body,cn,ns]=steps7[j],q=Q(key);
+ const tabs=make('div',undefined,'tabs7');
+ function change(p){page7=p;answer7=null;goCourse('lesson')}
+ for(let p=0;p<3;p++){
+ const id=selected*3+p;tabs.append(control((profile.stamps[id]?'✓ ':'')+'Lv.'+(id+1),()=>change(p),page7===p?'plain active6':'plain'))
+ }
+ d.append(tabs,make('h2',L(ja,zh)),make('p',L(body,cn),'reading'),visual7(selected,j,ns));if(selected===1&&page7===0)fret9(d);
+ const box=make('div',undefined,'test7');d.append(box);
+ box.append(make('b',L('確認してみよう','检查一下'),'eyebrow'),make('h3',L(...q)));
+ const a=make('div',undefined,'answers');box.append(a);
+ const choices=q.slice(2);const offset=(j*7+1)%4;
+ for(let m=0;m<4;m++){
+ const v=choices[(m+offset)%4],b=control(v.includes(' / ')?L(...v.split(' / ')):v,()=>{
+ answer7=v;const good=v===q[2];verdict7(good);
+ if(good){profile.stamps[j]=true;train6();save()}
+ renderCourse();$('stepcheck7')?.scrollIntoView?.({block:'nearest'})
+ },'cta alt');
+ if(answer7===v)b.classList.add(v===q[2]?'answerRight':'answerWrong');
+ b.disabled=answer7===q[2];a.append(b)
+ }
+ box.id='stepcheck7';
+ if(answer7!==null)box.append(make('p',(answer7===q[2]?L('正解！ ','正确！ '):L('もう一度。','再试试。'))+L(...reasons[key]),'reading'));
+ const nav=make('div',undefined,'nav7');
+ if(page7)nav.append(control(L('前に戻る','上一步'),()=>change(page7-1),'plain'));
+ if(profile.stamps[j]){
+ const left=[0,1,2].find(p=>!profile.stamps[selected*3+p]);
+ if(left!==undefined)nav.append(control(L('次のステップ','下一步'),()=>change(left),'cta'))
+ }
+ d.append(nav);
+ if(mastery[selected]||[0,1,2].every(p=>profile.stamps[selected*3+p]))d.append(make('p',L('仕上げは3問。全問正解でレッスンクリア！','最后三题全对即可通关！')),control(L('3問に挑戦','开始三题挑战'),again,'cta'));
+ else d.append(make('p',L('確認問題3つに正解すると、仕上げの3問に挑戦できます。','完成三个检查题后解锁三题挑战。'),'tiny'))
+}
+function plan7(host){
+ const section=make('details',undefined,'panel');
+ section.append(make('summary',L('全100レベルの学習計画','100级学习计划')),make('p',L('現在遊べるのはLv.1〜30。以降は開発予定です。','目前可玩1至30级，其余为开发计划。')));
+ const topics=[['開放弦・指板・拍','空弦、指板与节拍'],['音程・コード・音階','音程、和弦与音阶'],['リズムと最初の伴奏','节奏与第一次伴奏'],['指使いとミュート','指法和制音'],['8ビートと16分音符','八分律动与十六分音符'],['移調とポジション移動','移调与换把'],['コード進行とダイアトニックコード','和弦进行与顺阶和弦'],['グルーヴと奏法','律动与演奏技巧'],['ベースライン制作','编写贝斯线'],['バンド実践とアドリブ','合奏与即兴']];
+ topics.forEach((item,i)=>section.append(make('p','Lv.'+[1,10,22,31,41,51,61,71,81,91][i]+'–'+[9,21,30,40,50,60,70,80,90,100][i]+'   '+L(...item),'tiny')));
+ host.append(section)
+}
+function advanced7(host){
+ host.append(make('h1',L('発展編  ·  ii–V–I','进阶篇  ·  ii–V–I')));
+ const d=make('div',undefined,'panel');
+ d.append(make('p',L('レッスン9のあとに、余裕があれば試す発展編です。合格には不要です。Cメジャーの音階に1〜7の番号を振り、2、5、1番目の音を探します。','第9课后的选学内容，不影响通关。给 C 大调音阶编号，找第2、5、1级。')));
+ strip7(d,[36,38,40,41,43,45,47],'C major','degree');
+ d.append(make('p',L('D・G・Cを土台に、音階の音を一つおきに4つ重ねると Dm7・G7・Cmaj7。土台の順番をローマ数字で ii–V–I と書きます。小文字の ii はマイナー系、大文字の V と I はメジャー系です。','从 D、G、C 分别隔一个音叠四个音得到 Dm7、G7、Cmaj7。根音级数记作 ii–V–I。小写 ii 表示小三和弦性质，大写 V 和 I 表示大三和弦性质。')),make('p','ii   Dm7   ·   D F A C'),make('p','V   G7   ·   G B D F'),make('p','I   Cmaj7   ·   C E G B'),neck7(8,[38,31,36],38),control(L('ルートの練習に戻る','回到根音练习'),()=>openLesson(8),'cta'));host.append(d)
+}
+const school8=[["楽器の地図", "认识贝斯", "ヘッドからボディまで、図の番号を選んで役割を確認。ペグを回すときは、目的の弦を端までたどってから少しずつ動かします。", "从琴头到琴身，点编号查看用途。调弦时沿琴弦找到对应弦钮，每次只转一点。", "弦の張りを変えて音程を合わせるのは？", "改变琴弦张力来调音的是？", "ペグ", "弦钮", "ピックアップ", "拾音器", "トーン", "音色旋钮", "ペグで弦の張りを変え、チューナーで高さを確かめます。", "用弦钮调整张力，用调音器确认音高。"], ["本体のつまみ", "琴身旋钮", "基本の2つまみの例です。VOLUMEはアンプへ送る音の大きさ。パッシブのTONEを絞ると高音が減り、丸い音になります。2つのピックアップに別々の音量がある機種、混ぜ具合を決めるBLEND、電池を使うEQ付きの機種もあります。", "以两个旋钮为例。VOLUME 控制输出大小。被动 TONE 关小会削弱高频，声音更圆润。有的琴有两个独立音量、BLEND 拾音器混合旋钮，或需要电池的主动均衡器。", "高音の角を丸くしたい。まず何を絞る？", "想让高音柔和，先调低哪一个？", "TONE", "TONE", "VOLUME", "VOLUME", "ペグ", "弦钮", "音量と音の明るさは別です。上の試聴で同じ音を比較しましょう。", "音量和明亮程度不同。可用试听比较同一个音。"], ["座って構える", "坐姿与持琴", "右利きの例です。左利き用は左右を逆に。両足を床に置き、右ももにボディのくびれを乗せます。ヘッドを少し上げ、ストラップも使って左手で重さを支えずに済む高さへ。立つときも同じ高さから試します。", "以右手琴为例，左手琴左右互换。双脚落地，琴身凹处放在右腿上，琴头稍抬起。用背带分担重量，让左手能自由移动。站立时先试相同高度。", "左手がネックの重さで動かしにくいときは？", "左手托着琴颈难移动时怎么办？", "ストラップと位置を調整", "调整背带和琴的位置", "親指で強く握る", "用拇指夹紧", "肩を上げ続ける", "一直耸肩", "肩を下げ、手首を無理に曲げず、指先でフレットのすぐ手前を軽く押さえます。痛みを感じたら休みましょう。", "放松肩膀，手腕不过度弯曲。指尖轻按品丝靠琴头一侧，疼痛时先休息。"], ["アンプから音を出す", "连接贝斯音箱", "練習用コンボアンプの例。電源を切り、音量を下げて、シールドでベースのOUTPUTとアンプのINPUTをつなぎます。EQはまず中央。電源を入れ、本体の音量、GAIN、MASTERを小さな音で順に調整。抜き差し前は音量を下げて電源を切ります。機種の説明書を優先してください。", "以练习用一体音箱为例。关机、音量调低，用乐器线连接琴的 OUTPUT 与音箱的 INPUT。均衡先居中。开机后依次小幅调整琴音量、GAIN、MASTER。拔插前先调低音量再关机，以机型说明书为准。", "ベースのケーブルをつなぐアンプの端子は？", "贝斯线接音箱哪个接口？", "INPUT", "INPUT", "PHONES", "PHONES", "LINE OUT", "LINE OUT", "GAINは入力段の増幅、MASTERは全体の音量。強く弾いて意図せず歪むときはGAINを下げます。", "GAIN 控制输入增益，MASTER 控制总音量。重弹出现不想要的失真时调低 GAIN。"], ["指弾きの一歩", "手指拨弦", "丸く柔らかな音を出しやすい奏法です。親指をピックアップや低い弦に軽く添えます。人差し指の腹をA弦に浅く当て、手のひら側へ弾き抜き、太いE弦にそっと着地。次は中指で同じ動きです。", "手指拨弦容易获得圆润的音色。拇指轻靠拾音器或低音弦。食指指腹浅贴 A 弦，朝掌心拨过，轻靠在更粗的 E 弦上。再换中指。", "A弦のレストストロークで指を止める弦は？", "用靠弦法弹 A 弦后，手指靠在哪根弦？", "E弦", "E 弦", "D弦", "D 弦", "G弦", "G 弦", "人差し指と中指の音量がそろうまで、ゆっくり交互に。左手は余った弦に軽く触れて雑音を防ぎます。", "食指和中指慢慢交替，保持音量一致。左手轻触不用的弦消除杂音。"], ["ピック弾きの一歩", "拨片演奏", "輪郭のはっきりした音を出しやすい奏法。軽く曲げた人差し指の側面にピックを置き、親指で挟みます。先端を数mm出し、弦に浅く当てます。手首を小さく動かして床側へダウン、天井側へアップ。", "拨片容易获得清晰的起音。把拨片放在微屈的食指侧面，拇指轻夹，露出几毫米尖端。浅触琴弦，小幅转动手腕，向地面下拨，再向上回拨。", "ピックが弦に引っかかるときは？", "拨片卡弦时先怎样调整？", "浅く当てて力を抜く", "浅触并放松", "深く差し込む", "插得更深", "肘を大きく振る", "大幅摆动肘部", "まずダウンだけで4回。そのあとダウンとアップを交互にするオルタネイトに進みます。", "先只下拨四次，再尝试上下交替拨弦。"], ["スラップを知る", "认识 Slap", "指弾き、ピック弾きに加えて、打楽器のような音を生むスラップがあります。親指で弦を打つサムピングと、指で弦を引き上げて離すプルが代表的です。ここでは音の作り方の違いだけ覚えましょう。", "除了手指与拨片，Slap 还能产生打击乐般的音色。典型动作是用拇指击弦和用手指勾弦释放。这里只需理解发声方式。", "スラップで親指を使って弦を打つ動きは？", "Slap 中用拇指敲击琴弦的动作是？", "サムピング", "拇指击弦", "プル", "勾弦", "ダウンピッキング", "拨片下拨", "サムピングは打つ動き、プルは引いて離す動きです。", "拇指击弦是敲击，勾弦是拉起后释放。"]];
+const lore8=[["弦の本数", "琴弦数量", "標準4弦は低い方からE・A・D・G。一般的な5弦は低音Bを加え、6弦ではさらに高音Cが加わります。弦の数だけでなく、チューニングも確かめましょう。", "标准四弦从低到高 E、A、D、G。常见五弦增加低音 B，六弦再增加高音 C。弦数相同也要确认调弦。", "一般的な5弦が低音側に足す音は？", "常见五弦增加的低音是？", "B", "C", "F", "一般的な6弦が高音側に足す音は？", "常见六弦增加的高音是？", "C", "D", "G"], ["音作りの道具", "声音工具", "チューナーは音程を確認する道具。コンプレッサーは設定した条件で大きな音を抑え、強弱の差を調整します。EQは低音、中音、高音など帯域ごとの量を調整します。", "调音器检查音高。压缩器按设置抑制大信号，调整强弱差。EQ 调整不同频段的量。", "強弱の差を整える機材は？", "调整强弱差用什么？", "Compressor", "Tuner", "Delay", "中音域だけを調整したいときは？", "只想调节中频时用什么？", "EQ", "Tuner", "Delay"], ["Fender の2つの定番", "Fender 两款经典", "Player IIシリーズを例にすると、Precision Bassはスプリットコイル1基と音量・トーン。Jazz Bassはシングルコイル2基で、それぞれに音量がありトーンは共通です。年代や仕様によって違いがあります。", "以 Player II 为例，Precision Bass 用一组分离式拾音器和音量、音色旋钮。Jazz Bass 有两组单线圈，各自有音量，共用音色。不同年份型号可能有差别。", "Player IIで2つの音量を混ぜられるのは？", "Player II 中哪款可以混合两个音量？", "Jazz Bass", "Precision Bass", "両方 / 两者", "Player II Precision Bassのピックアップは？", "Player II Precision Bass 的拾音器是？", "Split Coil", "Piezo", "2 Single Coils"], ["Yamaha のシリーズ", "Yamaha 系列", "BBとTRBXはどちらもヤマハのベースシリーズ。たとえばBB434は4弦、BB435は5弦です。これはBBの具体例で、他メーカーの型番に同じ規則があるとは限りません。", "BB 和 TRBX 都是雅马哈的贝斯系列。例如 BB434 是四弦，BB435 是五弦。其他品牌未必使用同一编号方式。", "BB と TRBX はどのメーカー？", "BB 与 TRBX 属于哪个品牌？", "Yamaha", "Fender", "Gibson", "この2本のうち5弦は？", "这两款中哪款是五弦？", "BB435", "BB434", "両方 / 两者"], ["フレットの有無", "有品与无品", "フレッテッドでは金属のフレットが弦の振動する端を決めます。フレットレスは押さえた位置で音程を作るため、滑らかな音程変化が得意。目印の線があるフレットレスもあります。", "有品琴由金属品丝确定弦的振动端。无品琴靠按弦位置控制音准，适合连续滑音。有些无品琴也有标线。", "金属のフレットがないのは？", "哪类没有金属品丝？", "Fretless", "Fretted", "両方 / 两者", "目印の線があるフレットレスは？", "有标线的无品贝斯存在吗？", "ある / 有", "ない / 没有", "5弦限定 / 仅五弦"], ["弦の手触り", "琴弦手感", "ラウンドワウンドは丸い巻線で表面に凹凸があり、明るい音が出やすい弦。フラットワウンドは平たい巻線で滑らかです。音の印象は楽器や弾き方でも変わります。", "圆绕弦采用圆形绕线，表面有起伏，声音常较明亮。扁绕弦采用扁平绕线，触感平滑。声音也受乐器和奏法影响。", "平たい巻線を使うのは？", "哪种使用扁平绕线？", "Flatwound", "Roundwound", "両方 / 两者", "表面に凹凸のある丸い巻線は？", "哪种绕线为圆形，表面起伏明显？", "Roundwound", "Flatwound", "どちらも違う / 都不是"]];
+const book8=profile.bassBook??={done:[],open:[0,1],stars:[],best:0};
+let unit8=0,article8=0,test8=null,part8=0;
+const tr8=(a,k=0)=>L(a[k],a[k+1]),go8=(screen,i)=>{if(screen==='starter'){unit8=i;part8=0}if(screen==='article')article8=i;goCourse(screen)};
+const first8=()=>Math.max(0,school8.findIndex((_,i)=>!book8.done.includes(i)));
+function portal8(h){
+ const r=make('div',undefined,'portal8');
+ r.append(control('',()=>goCourse('zero'),'gate8'),control('',()=>goCourse('shelf'),'gate8'));
+ for(const [i,b] of Array.from(r.children).entries()){
+ if(i)b.append(icon8());
+ b.append(make('small',i?'BASS IQ   /   '+book8.open.length+' of 6':'START   /   '+book8.done.length+' of 7'),make('b',i?L('番外編・物知りマスター','番外篇 · 贝斯达人'):L('第0章・ベース入門','第0章 · 贝斯入门')))
+ }h.append(r)
+}
+const parts8=[
+ [48,39,73,90,'ヘッド・ペグ','琴头与弦钮','弦の端を巻き取り、張りを変えて調弦します。','转动弦钮调节琴弦张力和音高。'],
+ [126,167,126,102,'ナット','上弦枕','弦の間隔を保ち、開放弦が振動する範囲の端になります。','保持弦距，决定空弦振动的一端。'],
+ [224,40,224,93,'ネック・指板','琴颈与指板','長い棒状のネック。その表側で弦を押さえる面が指板です。','长条部分为琴颈，正面按弦的表面是指板。'],
+ [288,166,288,100,'フレット','品丝','指板の金属の仕切り。隣へ1つ移動すると半音変わります。','指板上的金属条。相邻一品相差半音。'],
+ [439,23,445,59,'ボディ','琴身','楽器の胴。ピックアップやつまみを載せ、体に当てて支えます。','承载拾音器和旋钮，靠身体支撑。'],
+ [409,178,412,112,'ピックアップ','拾音器','この例では磁石とコイルで金属弦の振動を電気信号に変えます。','此处用磁铁和线圈把金属弦的振动转换成电信号。'],
+ [551,34,515,99,'ブリッジ','琴桥','ボディ側で弦を支えます。弦ごとの小さな台はサドルです。','在琴身端托住弦，每根弦下的小座称为琴码。'],
+ [573,180,501,144,'つまみ・出力ジャック','旋钮与输出插孔','音を調整し、出力ジャックにケーブルを挿してアンプに送ります。','旋钮调节声音，输出插孔用线连接音箱。']
+];
+function diagram8(h){
+ const pic=make('div',undefined,'pic8'),info=make('p',undefined,'tip8'),list=make('div',undefined,'pList8');
+ function pick(j){
+ part8=j;const p=parts8[j];info.textContent=(j+1)+'  '+tr8(p,4)+'　'+tr8(p,6);
+ Array.from(list.children).forEach((e,k)=>e.setAttribute('aria-pressed',String(k===j)));
+ pic.innerHTML='<svg viewBox="0 0 610 204" role="img" aria-label="'+tr8(p,4)+'"><path fill="#e6ab69" d="M13 66L98 81L126 92H383V122H126L88 118 19 106Z"/><path fill="#ea522f" stroke="#ff9361" stroke-width="3" d="M326 59Q294 37 360 45C434 59 470 13 539 55C594 86 550 191 489 177Q442 173 416 151C385 132 358 174 338 150Q326 138 362 131Q400 114 360 80Z"/><rect x="126" y="89" width="251" height="34" fill="#573427"/><path stroke="#ddbfa8" stroke-width="2" d="'+Array.from({length:20},(_,k)=>'M'+(126+355*(1-2**(-k/12)))+' 89v34').join(' ')+'"/><path stroke="#fff4c4" stroke-width="5" d="M126 89v34"/><path stroke="#111119" stroke-width="19" d="M412 78v56M451 78v56"/><path stroke="#c6b9b3" stroke-width="22" d="M514 85v42"/>'+[0,1,2,3].map(k=>'<path stroke="#f6d99b" stroke-width="6" d="M'+(34+20*k)+' '+(73+4*k)+'v-12"/><path stroke="#fff0cc" stroke-width="'+(2.4-k*.4)+'" d="M'+(34+20*k)+' '+(79+4*k)+'L126 '+(95+7*k)+'H523"/>').join('')+'<circle cx="464" cy="143" r="8" fill="#20202b"/><circle cx="487" cy="152" r="8" fill="#20202b"/><circle cx="521" cy="144" r="6" stroke="#fff"/>'+parts8.map(([x,y,u,v],k)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="white" stroke-width="1.5"/><circle cx="'+x+'" cy="'+y+'" r="17" fill="'+(k===j?'#ffba58':'#e9ecfb')+'"/><text x="'+x+'" y="'+(y+8)+'" fill="#191821" text-anchor="middle" font-size="23" font-weight="bold">'+(k+1)+'</text>').join('')+'</svg>'
+ }
+ parts8.forEach((p,k)=>list.append(control((k+1)+' '+tr8(p,4),()=>pick(k),'plain')));
+ pick(part8);h.append(pic,list,info)
+}
+function knobs8(h){
+ const v=[7,8];['VOLUME','TONE'].forEach((name,i)=>{
+ const line=make('label',undefined,'knob8'),inp=make('input'),out=make('b',v[i]);inp.type='range';inp.min=0;inp.max=10;inp.value=v[i];
+ inp.oninput=()=>{v[i]=+inp.value;out.textContent=v[i]};line.append(make('span',name),inp,out);h.append(line)
+ });
+ h.append(control(L('同じA音で試聴','试听同一个 A 音'),()=>{
+ try{const c=context7(),a=pluck(33,true),buf=c.createBuffer(1,a.length,32000);buf.getChannelData(0).set(a);const src=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=105*1.55**v[1];g.gain.value=v[0]/10;src.buffer=buf;src.connect(f);f.connect(g);g.connect(c.destination);src.start();playing7.push(src)}catch{h.append(make('p',L('再生できません','播放失败')))}
+ },'plain'),make('p',L('試聴は簡易シミュレーション。音量を7に固定してTONEの0と10を比べよう。','模拟试听。先固定音量7，比较 TONE 的0和10。'),'tiny'))
+}
+function guide8(h,pick){
+ const d=make('div',undefined,'drill8'),mode=pick?[L('ダウン','下拨'),L('アップ','上拨')]:[L('人差し指','食指'),L('中指','中指')];
+ const instructions=make('p',L('A弦の開放で練習。まず見本を聴いてから、画面に合わせて実際に4回弾こう。','用 A 空弦练习。先听示范，再跟随画面弹四次。'));
+ h.append(instructions);
+ const grid=make('div',undefined,'beats8');for(let i=0;i<4;i++){const b=make('b',i+1);b.dataset.beat=i;b.append(make('small',mode[i%2]));grid.append(b)}d.append(grid);
+ function start8(mute,bpm){
+ const old=profile.pick;profile.pick=pick;
+ try{play7(Array.from({length:4},(_,k)=>[mute?0:33,k*60/bpm,.52,k,.85]),d)}finally{profile.pick=old}
+ }
+ d.append(control(L('見本 60 BPM','示范 60 BPM'),()=>start8(false,60),'plain'),control(L('ガイドのみ 60','仅提示 60'),()=>start8(true,60),'plain'),control(L('見本 80 BPM','示范 80 BPM'),()=>start8(false,80),'plain'),control(L('停止','停止'),stop7,'plain'));
+ h.append(d,make('p',pick?L('ダウン ↓ は床へ、アップ ↑ は天井へ。音量に差が出たら、ピックを弦に浅く当て直そう。','下拨朝地面，上拨朝天花板。音量不均时试着浅触弦。'):L('A弦を弾く → E弦に着地 → 次の指に交代。爪より指の腹を使い、両方の音の大きさをそろえよう。','拨 A 弦 → 靠 E 弦 → 换指。用指腹，保持音量一致。'),'tip8'))
+}
+function starter8(h){
+ const i=unit8,u=school8[i],d=make('div',undefined,'panel'),menu=()=>goCourse('zero');
+ h.append(control(L('入門一覧','入门目录'),menu,'plain'),make('h1','0'+(i+1)+'   '+tr8(u)),d);
+ d.append(make('p',tr8(u,2),'reading'));
+ if([2,4,5].includes(i))d.append(figure8(i));if(!i)diagram8(d);
+ if(i===1)knobs8(d);
+ if(i===2||i===3||i===6){
+ const pairs=i===2?[['足元','双脚','両足を床に。浅めに座り、膝は安定させる。','双脚着地，坐稳。'],['肩と腕','肩膀和手臂','肩を下げ、ひじを楽に。ネックは少し斜め上へ。','放松肩肘，琴颈略微向上。'],['左手','左手','親指はネックの裏側。A弦の3フレットを金属のすぐヘッド側で押さえ、鳴らしてみる。','拇指放琴颈背面。在 A 弦第3品靠琴头一侧按弦试听。']]:i===3?[['OUTPUT → INPUT','OUTPUT → INPUT','楽器用シールドを使います。PHONESはヘッドホン用です。','使用乐器线。PHONES 为耳机口。'],['GAIN → MASTER','GAIN → MASTER','入力の強さを決めてから、部屋で聴く大きさへ。','先调输入增益，再调总音量。'],['BASS · MID · TREBLE','BASS · MID · TREBLE','低音の厚み・中音の存在感・高音の輪郭。中央から1つずつ小さく動かします。','依次是低频厚度、中频存在感、高频轮廓。从中间开始逐个微调。']]:[['THUMB','THUMB','親指で打つ。短く打楽器のような響き。','拇指击弦，打击感强。'],['POP','POP','弦を引いて離す。鋭く弾ける響き。','手指勾弦释放，声音清脆。']];
+ pairs.forEach(v=>{const x=make('div',undefined,'tip8');x.append(make('b',tr8(v)),make('div',tr8(v,2)));d.append(x)});
+ if(i===2)d.append(neck7(8,[36],36))
+ }
+ if(i===4||i===5){guide8(d,i===5);practice9(d,i===5)}
+ const box=make('div',undefined,'answers'),message=make('p','','tip8'),next=make('div');
+ message.setAttribute('role','status');message.hidden=true;
+ const done=()=>book8.done.includes(i);
+ function proceed(){
+ next.replaceChildren();if(done())next.append(control(i===6?L('レッスン1へ','进入第1课'):L('次の入門へ','下一节'),()=>i===6?openLesson(0):go8('starter',i+1),'cta'))
+ }
+ d.append(make('h3',tr8(u,4)),box,message,next);
+ shuffle([6,8,10]).forEach(k=>{
+ const b=control(tr8(u,k),()=>{const ok=k===6;verdict7(ok);const reward=ok&&!done();
+ if(reward){book8.done.push(i);profile.coins+=5;train6();save()}
+ Array.from(box.children).forEach(x=>{x.className='cta alt';x.disabled=ok});b.classList.add(ok?'answerRight':'answerWrong');
+ message.hidden=false;message.textContent=(ok?L('正解！ ','正确！ '):L('もう一度。','再试一次。'))+tr8(u,12)+(reward?'  +5 COIN':'');proceed()
+ },'cta alt');box.append(b)
+ });proceed()
+}
+function trivia8(){
+ const pool=shuffle(book8.open.flatMap(i=>[i*2,i*2+1])).sort((a,b)=>Number(book8.stars.includes(a))-Number(book8.stars.includes(b)));
+ test8={keys:pool.slice(0,5),idx:0,score:0,choice:null,wrong:[],order:pool.map(()=>shuffle([0,1,2]))};goCourse('master8')
+}
+function hub8(h){
+ const sc=courseScreen,t=book8,coins=()=>t.stars.length+' / 12 ★   ·   '+profile.coins+' COIN',toShelf=()=>goCourse('shelf');
+ const line=(v,f)=>h.append(control(v,f,'line8'));
+ if(sc==='zero'){
+ h.append(make('h1',L('第0章・ベース入門','第0章 · 贝斯入门')),make('p',L('全7回・無料。楽器を手元に置いて試そう。各回の確認問題に初めて正解すると5コイン。','共七节免费课。每节首次答对检查题获得5金币。')),control(t.done.length===7?L('レッスン1へ','进入第1课'):L('最初の未修了項目へ','继续学习'),()=>t.done.length===7?openLesson(0):go8('starter',first8()),'cta'));
+ school8.forEach((u,i)=>line((t.done.includes(i)?'✓  ':'0'+(i+1)+'  ')+tr8(u),()=>go8('starter',i)));return
+ }
+ if(sc==='starter'){starter8(h);return}
+ if(sc==='shelf'){
+ const hero=make('div',undefined,'shelf8');hero.append(icon8(),make('h1',L('番外編・物知りマスター','番外篇 · 贝斯达人')));h.append(hero,make('b',coins(),'eyebrow'),make('p',L('開いたテーマから最大5問。初正解で星を1つ集めよう。12個集めると物知りマスター！','从已解锁主题中抽取最多5题。每题首次答对获得一星，集齐12星成为贝斯达人！')),control(L('クイズに挑戦','开始挑战'),trivia8,'cta'),make('h2',L('ベース知識図鑑','贝斯知识图鉴')),make('p',L('解放は1テーマ10コイン。購入済みのテーマは何度でも読めます。XPは減りません。','每个新主题10金币，解锁后可反复阅读。不会扣除XP。'),'tiny'));
+ lore8.forEach((u,i)=>line(tr8(u)+'   ·   '+(t.open.includes(i)?[2*i,2*i+1].map(k=>t.stars.includes(k)?'★':'☆').join(''):'10 COIN'),()=>go8('article',i)));
+ if(t.stars.length===12)h.append(make('h2',L('★ 物知りマスター認定','★ 贝斯达人认证')),control(L('認定カードを保存','保存认证卡'),()=>saveCard('BASS IQ',L('物知りマスター','贝斯达人'),'12 / 12','BASS SHOW QUEST'),'plain'));
+ return
+ }
+ h.append(control(L('図鑑へ','回到图鉴'),toShelf,'plain'),make('p',coins(),'eyebrow'));
+ if(sc==='article'){
+ const i=article8,u=lore8[i];h.append(make('h1',tr8(u)));
+ if(t.open.includes(i)){
+ h.append(make('p',tr8(u,2),'reading'));
+ const sources={2:[['Player II Jazz Bass','https://jp.fender.com/en/products/player-ii-jazz-bass'],['Player II Precision Bass','https://jp.fender.com/en/products/player-ii-precision-bass']],3:[['Yamaha BB / TRBX','https://jp.yamaha.com/products/musical_instruments/guitars_basses/el_basses/index.html']]};
+ for(const [name,url] of sources[i]||[]){const a=make('a',name,'plain');a.href=url;a.target='_blank';a.rel='noopener';h.append(a)}
+ h.append(make('p',L('このテーマの2問に挑戦','挑战本主题两题')),control(L('挑戦する','开始'),()=>{trivia8();test8.keys=[i*2,i*2+1];renderCourse()},'cta'))
+ }else{
+ h.append(make('p',tr8(u,4)+'  /  '+tr8(u,9)),make('p',L('この2問と解説を解放します。','解锁这两道题和解说。')));
+ if(profile.coins<10)h.append(make('p',L('あと','还差 ')+(10-profile.coins)+L(' コイン',' 金币')),control(L('入門でコインを集める','入门赚金币'),()=>goCourse('zero'),'plain'),control(L('今日の3問','每日三题'),()=>{const r=rng(seedHash(today())),pool=qs.slice();round('daily',[0,1,2].map(()=>pool.splice(Math.floor(r()*pool.length),1)[0]))},'plain'));
+ else h.append(control(L('10コインで解放','花10金币解锁')+'  ·  '+profile.coins+' → '+(profile.coins-10),()=>{if(t.open.includes(i)||profile.coins<10)return;profile.coins-=10;t.open.push(i);save();renderCourse()},'cta'))
+ }return
+ }
+ const s=test8;
+ if(s.idx===s.keys.length){
+ h.append(make('h1',t.stars.length===12?L('物知りマスター達成！','达成贝斯达人！'):L('今回の結果','本次成绩')),make('h2',s.score+' / '+s.keys.length));
+ Array.from(new Set(s.wrong)).forEach(i=>line(L('復習  ·  ','复习  ·  ')+tr8(lore8[i]),()=>go8('article',i)));h.append(control(L('もう一度','再挑战'),trivia8,'cta'));return
+ }
+ const k=s.keys[s.idx],i=Math.floor(k/2),u=lore8[i],p=k%2?9:4;
+ h.append(make('small','BASS IQ    '+(s.idx+1)+' / '+s.keys.length),make('h2',tr8(u,p)));
+ const opts=make('div',undefined,'answers');h.append(opts);
+ for(const j of s.order[s.idx]){
+ const v=u[p+2+j];const b=control(v.includes(' / ')?L(...v.split(' / ')):v,()=>{
+ if(s.choice!==null)return;s.choice=j;verdict7(!j);
+ if(j===0){s.score++;if(!t.stars.includes(k))t.stars.push(k)}else s.wrong.push(i);
+ train6();save();renderCourse()
+ },'cta alt');b.disabled=s.choice!==null;if(b.disabled&&!j)b.classList.add('answerRight');else if(j===s.choice)b.classList.add('answerWrong');opts.append(b)
+ }
+ if(s.choice!==null)h.append(make('b',s.choice===0?L('正解！','正确！'):L('正解は ','正确答案 ')+(u[p+2].includes(' / ')?L(...u[p+2].split(' / ')):u[p+2])),make('p',tr8(u,2),'reading'),control(s.idx+1===s.keys.length?L('結果を見る','查看成绩'):L('次へ','继续'),()=>{s.idx++;s.choice=null;goCourse('master8')},'cta'))
+}
+function icon8(){
+ const icon=make('img');icon.src='quest-v08/iq.webp';icon.alt=L('図鑑を読む小马贝','读图鉴的小马贝');return icon
+}
+function figure8(i){
+ const d=make('div',undefined,'pose8');
+ const pose='<g stroke-linecap="round"><path d="M73 146h110M83 147v41M174 147v41" stroke="#777a91" stroke-width="7"/><path d="M126 133L65 141 53 184H30M128 133l64 9 9 42h23" stroke="#7986b0" stroke-width="18" fill="none"/><path d="M127 53l-32 7-7 68h83l-9-68Z" fill="#428a8c"/><circle cx="128" cy="31" r="22" fill="#ecc1a0"/><path d="M159 60L89 100" stroke="#341d22" stroke-width="8"/><g transform="rotate(-13 119 112)"><path d="M127 105H330" stroke="#dda566" stroke-width="14"/><path d="M78 81Q42 86 53 122Q60 152 111 135L141 141Q156 138 143 126L155 113V96L130 91Q152 65 122 80Q103 92 78 81Z" fill="#f26343"/><path d="M83 104h240" stroke="white" stroke-width="2"/></g><path d="M93 66L72 91 113 111M164 67l28 45 52-22" stroke="#ecc1a0" fill="none" stroke-width="13"/><path d="M236 55l70-17-9 10m9-10-13-6" stroke="#ffbe55" stroke-width="3" fill="none"/></g>';
+ const finger='<path d="M185 141Q125 132 143 98L162 76Q184 61 197 84L214 134" fill="#ebae85" stroke="#fcdbc1" stroke-width="3"/><path d="M115 111V66l-9 11m9-11 9 11" stroke="#95ffe6" stroke-width="5" fill="none"/>';
+ const pick='<path d="M164 48Q196 25 225 49Q239 64 197 112Q186 120 178 108Q139 60 164 48" fill="#ff873e" stroke="#fec376" stroke-width="3"/><path d="M273 47v106l-8-12m8 12 8-12M111 153V47l-8 12m8-12 8 12" stroke="#86f2dd" stroke-width="5" fill="none"/>';
+ d.innerHTML='<svg viewBox="0 0 360 204" aria-hidden="true">'+(i===2?pose:'<g fill="#eae8f6" font-size="17">'+['E','A','D','G'].map((s,j)=>'<text x="17" y="'+(61+j*35)+'">'+s+'</text><path d="M44 '+(55+j*35)+'h300" stroke="'+(j===1?'#ffca7f':'#999eb7')+'" stroke-width="'+(5-j)+'"/>').join('')+'</g>'+(i===4?finger:pick))+'</svg>';
+ d.append(make('p',i===2?L('正面から見た例。肩は楽に、ヘッドは少し高く。','正面示意。放松肩膀，琴头稍高。'):i===4?L('正面図。A弦から太いE弦へ指を抜く。','正面图。从 A 弦拨向粗的 E 弦。'):L('正面図。右の矢印がダウン、左がアップ。','正面图。右箭头下拨，左箭头上拨。')));return d
+}
+
+function practice9(d,pick){
+ const x=make('div',undefined,'tip8'),r=make('div',undefined,'beats8');
+ x.append(make('b',L('もう一歩 ｜ 休符で音を止める','多练一步 ｜ 休止时消音')),make('p',L('A弦を1拍目と3拍目で鳴らそう。2拍目と4拍目は左手の指を数本、弦にそっと触れて振動を止めるよ。押さえ込まず、次の音の直前に離そう。','第1、3拍弹 A 空弦。第2、4拍用左手几根手指轻触琴弦止音，不要按到底，下一次拨弦前松开。')));
+ [pick?'↓':L('人差し指','食指'),L('止める','消音'),pick?'↓':L('中指','中指'),L('止める','消音')].forEach((s,i)=>{const b=make('b',i+1);b.dataset.beat=i;b.append(make('small',s));r.append(b)});
+ function run(bpm){let prev=profile.pick;profile.pick=pick;try{const t=60/bpm;play7(Array.from({length:8},(_,i)=>[i%2?0:33,i*t,t,i%4,.8]),x)}finally{profile.pick=prev}}
+ x.append(r,make('p',L('2周再生。休符で余韻が残っていないか聴こう。','循环两遍，听休止时有没有余音。')));
+ for(let bpm of [50,70])x.append(control(bpm+' BPM ▶',()=>run(bpm),'plain'));
+ x.append(control(L('停止','停止'),stop7,'plain'));d.append(x)
+}
+function fret9(d){
+ const x=make('div',undefined,'tip8'),r=make('div',undefined,'frets9'),msg=make('p'),task=make('strong');
+ msg.setAttribute('role','status');
+ x.append(make('b',L('指板で試す ｜ A弦の0〜5フレット','指板练习 ｜ A 弦 0–5 品')),make('p',L('0は何も押さえない開放弦。右へ1マスで半音、2マスで全音。BとCの間は半音なので、2から3へ一歩だけ。','0 是空弦。向右一格是半音，两格是全音。B 和 C 只差半音，所以从第2品走到第3品只需一步。')),task,r,msg);
+ const targets=[2,3,5],names=['A','A♯','B','C','C♯','D'];let step=0;
+ function ask(){task.textContent=[L('① Aから全音上をタップ','① 点 A 上方一个全音'),L('② Bから半音上へ','② 从 B 向上半音'),L('③ Cから全音上へ','③ 从 C 向上全音'),L('✓ A → B → C → D　弾いてみよう','✓ A → B → C → D　试着弹一遍')][step]}
+ names.forEach((n,i)=>{let b=control(i+'',()=>{
+ play7([[33+i,0,.9,i]],x);let hint='';
+ if(step<3){const delta=targets[step]-i;if(!delta){step++;ask();hint=' ✓'}else hint=L('　あと'+Math.abs(delta)+'マス','　再走'+Math.abs(delta)+'格')+(delta>0?' →':' ←')}
+ msg.textContent=n+L(' ｜ 開放から半音',' ｜ 距空弦 ')+i+L('個','个半音')+hint
+ },'plain');b.dataset.beat=i;b.append(make('small',n));r.append(b)});
+ ask();x.append(control(L('見本を聴く','听示范'),()=>play7([0,...targets].map((v,i)=>[33+v,i*.8,.75,v]),x),'plain'),control(L('もう一度','再练一次'),()=>{stop7();step=0;ask();msg.textContent=''},'plain'));d.append(x)
+}
+function validate9(v){
+ const ok=b=>{if(!b)throw Error('Invalid Quest data')},obj=x=>x&&Object.getPrototypeOf(x)===Object.prototype,num=(n,max=1e9)=>Number.isInteger(n)&&n>=0&&n<=max;
+ const ids=(a,max)=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(n=>num(n,max));
+ const dict=(x,max)=>obj(x)&&Object.entries(x).every(([k,v])=>String(+k)===k&&num(+k,max)&&v===true);
+ const date=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&typeof s==='string';
+ ok(obj(v)&&v.app==='bassshow.quest'&&v.schema===1&&Number.isSafeInteger(v.saved)&&v.saved>0&&v.saved<8640000000000000);
+ const a=v.data,q=a.quest,b=q.bassBook;ok(Object.keys(a).every(k=>['lang','strings','level','track','quest','mastery','weak','history','best','totalSessions'].includes(k)));
+ ok(obj(a)&&obj(q)&&obj(b)&&['ja','en','zh'].includes(a.lang)&&[4,5].includes(a.strings)&&['basic','pro'].includes(a.level)&&['tone','note','mix',undefined].includes(a.track));
+ ok(dict(a.mastery??{},9)&&dict(q.stamps,29)&&num(q.coins)&&ids(q.owned,3)&&q.owned.includes(q.skin)&&ids(q.miss,39)&&Array.isArray(q.ears)&&q.ears.length===3&&q.ears.every(n=>num(n,5)));
+ ok(ids(b.done,6)&&ids(b.open,5)&&b.open.includes(0)&&b.open.includes(1)&&ids(b.stars,11)&&b.stars.every(i=>b.open.includes(i>>1)));
+ ok([q.pick,q.quiet,q.boss].every(x=>x===undefined||typeof x==='boolean')&&[q.day,q.lastDate].every(x=>x===undefined||date(x))&&(q.target==null||num(q.target,9))&&num(q.streak??0)&&num(a.totalSessions??0));
+ for(const t of [a.best,a.weak])ok(obj(t)&&Object.entries(t).every(([k,n])=>k.length<90&&!/[<>&"']/.test(k)&&num(n)));
+ ok(Array.isArray(a.history)&&a.history.length<=500&&a.history.every(h=>obj(h)&&date(h.date)&&[4,5].includes(h.strings)&&['basic','pro'].includes(h.level)&&['tone','note','mix',undefined].includes(h.track)&&['review','practice','daily','battle'].includes(h.mode)&&num(h.score)&&num(h.answered,10)&&num(h.correct,h.answered)));
+ return a
+}
+const prev9=STORE+'-restore-point';
+function pack9(){return JSON.stringify({app:'bassshow.quest',schema:1,saved:Date.now(),data:{...data,lang,strings,track,level,mastery}})}
+function backup9(h){
+ const box=make('div',undefined,'panel'),msg=make('div'),file=make('input'),home=()=>goCourse('map');
+ msg.setAttribute('role','status');file.type='file';file.accept='.json,application/json';file.hidden=true;
+ const summary=a=>L('入門 ','入门 ')+a.quest.bassBook.done.length+'/7 · Lv. '+Object.keys(a.quest.stamps).length+'/30 · '+Object.keys(a.mastery||{}).length*100+' XP · '+a.quest.coins+' COIN';
+ h.append(control(L('学習マップへ','返回地图'),home,'plain'),make('h1',tr('学習データ','学习数据','Progress')),box);
+ box.append(make('b',L('現在の記録','当前记录')),make('p',summary(data)),make('p',L('学習・自由練習の記録と設定をファイルに保存します。別の端末でもこのページで読み込めます。','将学习、自由练习记录和设置保存到文件。在其他设备打开此页面也能导入。')));
+ function preview(raw){
+ msg.replaceChildren();
+ try{
+ const v=JSON.parse(raw,(k,x)=>{if(['__proto__','prototype','constructor'].includes(k))throw Error();return x}),a=validate9(v);
+ msg.append(make('h3',L('復元する記録','将恢复的记录')),make('p',new Date(v.saved).toLocaleString()),make('b',summary(a)),make('p',L('現在の記録を置き換えます。直前の状態はこのブラウザに1件だけ残ります。','会替换当前记录。此浏览器仅保留上一次恢复前的记录。')),control(L('置き換えて復元','确认替换'),()=>{
+ try{
+ localStorage.setItem(prev9,pack9());localStorage.setItem(STORE,JSON.stringify(a));location.replace(location.pathname+'?lang='+a.lang)
+ }catch{msg.textContent=L('保存できません。空き容量とブラウザの設定を確認してください。','无法保存，请检查可用空间和浏览器设置。')}
+ },'cta'),control(L('キャンセル','取消'),()=>msg.replaceChildren(),'plain'))
+ }catch{msg.textContent=L('読み込めません。クエストのバックアップを選んでください。現在の記録は変わりません。','无法读取。请选择本游戏的备份，当前记录未变。')}
+ }
+ file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;try{preview(f.size>1500000?'':await f.text())}catch{preview('')}};
+ box.append(control(tr('バックアップを保存','下载备份','Download backup'),()=>{
+ const a=make('a');a.href=URL.createObjectURL(new Blob([pack9()],{type:'application/json'}));a.download='BASS-SHOW-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ },'cta'),file,control(tr('ファイルから復元','从文件恢复','Restore file'),()=>{msg.replaceChildren();file.click()},'plain'));
+ try{if(localStorage.getItem(prev9))box.append(control(L('復元前の記録を見る','查看恢复前的记录'),()=>preview(localStorage.getItem(prev9)),'plain'))}catch{}
+ box.append(msg)
+}
+
+function renderCourse(){
+ const host=$('course');host.replaceChildren();host.className='theme'+profile.skin;
+ const btn=(v,f,c='plain')=>control(v,f,c),map=()=>goCourse('map'),panel=()=>{let d=make('div',undefined,'panel');host.append(d);return d};
+ const diag=()=>round('diag',[1,5,7,13,19,23,25,29]),review=()=>round('review',shuffle(profile.miss.slice()).slice(0,10));
+ const daily=()=>{const r=rng(seedHash(today())),pool=qs.slice();round('daily',[0,1,2].map(()=>pool.splice(Math.floor(r()*pool.length),1)[0]))},boss=()=>round('boss',lessons.map((_,i)=>chapter(i)[0]));
+ const again=()=>round('chapter',chapter(selected));
+ const word=v=>v.includes(' / ')?L(...v.split(' / ')):v;
+ const names={diag:L('実力診断','水平测试'),boss:'BOSS LIVE',daily:L('今日の3問','每日三题'),review:L('苦手復習','错题复习'),chapter:title(selected)};
+ if(courseScreen==='backup')return backup9(host);
+ if(courseScreen==='map'){
+ host.append(hero());portal8(host);const nav9=make('div',undefined,'nav9');nav9.append(btn(book8.done.length<7?L('▶ 入門を進める','▶ 入门练习'):L('▶ 本編へ','▶ 开始课程'),()=>book8.done.length<7?go8('starter',first8()):openLesson(current())),btn(tr('学習データ','学习数据','Progress'),()=>goCourse('backup')));host.append(nav9);
+ const streak=[today(),prev6()].includes(profile.lastDate)?profile.streak:0;
+ host.append(make('div',L('本編3章・10レッスン','主线3章 · 10课')+'   /   '+completed()+L('クリア','课通关')+'   ·   '+streak+L('日連続','天连续')+'   ·   ★ '+profile.ears.filter(v=>v>=4).length+'/3','status6'));
+ if(lang==='en')host.append(make('p','Lessons are in Japanese or Chinese. Free play and chord charts support English.','tiny'));
+ host.append(make('p',L('入門・初級  ·  Lv.1〜30  ／  確認済み ','入门与初级 · Lv.1–30 ／ 已完成 ')+Object.keys(profile.stamps).length+' / 30','steps7'));const row=make('div',undefined,'actions');
+ row.append(btn(names.diag+' · 8',diag),btn(names.review+' · '+profile.miss.length,()=>profile.miss.length?review():goCourse('empty')),btn(L('小马贝の部屋','小马贝的小屋'),()=>goCourse('room')));
+ host.append(row);
+ const i=current(),top=make('div',undefined,'lead');
+ top.append(make('b',profile.target!=null?L('診断のおすすめ','推荐课程'):completed()===10?L('全レッスンクリア','全部通关'):L('次のレッスン','下一课'),'eyebrow'),make('h2',completed()===10&&profile.target==null?'BOSS LIVE':title(i)),btn(completed()===10&&profile.target==null?L('総合試験に挑戦','挑战综合考试'):L('図解で学ぶ','查看图解'),completed()===10&&profile.target==null?boss:()=>openLesson(i),'cta'));host.append(top);
+ host.append(btn(names.daily+'   ·   '+(profile.day===today()?L('達成済み','已完成'):L('全問正解で +10 COIN','全对 +10 COIN')),daily,'dailyQ'));
+ const shortcut=btn('♫  EAR LIVE   /   '+L('音を聴いて当てる','听音挑战'),()=>{const j=profile.ears.findIndex(v=>v<4);enterEar(j<0?0:j)},'earGate');host.append(shortcut);
+ const path=make('div',undefined,'path');host.append(path);
+ lessons.forEach((l,j)=>{
+ const u=unit(j),[lo,hi]=units[u];
+ if(j===lo){const h=make('h2',label6(u));h.append(make('small',lessons.slice(lo,hi).filter((_,k)=>mastery[k+lo]).length+' / '+(hi-lo)));path.append(h)}
+ const b=btn('',()=>openLesson(j),'stop '+(mastery[j]?'done':i===j?'now':''));
+ b.append(make('strong',String(j+1).padStart(2,'0')),make('b',title(j)+'  ·  Lv.'+(3*j+1)+'–'+(3*j+3)),make('small',mastery[j]?'✓ CLEAR':i===j?'NEXT':'PLAY'));path.append(b);
+ if(j===hi-1)path.append(btn('♫  EAR LIVE   /   '+earSets()[u][0]+'   ·   '+(profile.ears[u]>=4?'★ '+profile.ears[u]+'/5':'+30 COIN'),()=>enterEar(u),'earGate'))
+ });
+ host.append(btn(L('発展編  ·  ii–V–I を学ぶ（任意）','进阶篇 · ii–V–I（选学）'),()=>goCourse('advanced'),'earGate'));const end=btn('BOSS LIVE   /   '+(profile.boss?'★ CLEAR':completed()+'/10 '+L('レッスンで解放','课后解锁')),boss,'cta');end.disabled=completed()<10;host.append(end);
+ host.append(make('p',L('どのレッスンからでも挑戦できます。各レッスンの初回合格で100 XPと20 COIN。進捗はこのブラウザに保存されます。','任选课程。首次通关获得100 XP与20金币。进度保存在此浏览器。'),'tiny'));
+    plan7(host);const practice=make("div",undefined,"panel");
+    practice.append(make("h2",courseText("既存ゲームで実践","在现有游戏中练习","Practice with mini-games")));
+    const links=make("div",undefined,"coursebar");
+    for(const [url,ja,zh,en] of [
+      ["Rhythm.html","リズム感","节奏感","Rhythm"],
+      ["finger.html","指のスピード","手指速度","Finger speed"],
+      ["pitch.html","相対音感","相对音感","Relative pitch"]
+    ]){
+      const link=make("a",courseText(ja,zh,en),"plain");
+      link.href="https://bassshow.rocks/"+url;link.target="_blank";link.rel="noopener noreferrer";
+      links.append(link);
+    }
+    practice.append(links);
+    host.append(practice);
+ return
+ }
+ host.append(btn(L('マップに戻る','返回等级地图'),map));
+ if(['zero','starter','shelf','article','master8'].includes(courseScreen)){hub8(host);return}
+ if(courseScreen==='advanced'){advanced7(host);return}
+ if(courseScreen==='ear'){earPage(host);return}
+ if(courseScreen==='library'){renderLibrary(host);return}
+ if(courseScreen==='empty'){host.append(make('p',L('復習する問題はありません。間違えた問題がここに集まります。','暂无错题。答错的题将在这里出现。')),btn(names.daily,daily));return}
+ if(courseScreen==='room'){
+ host.append(hero());const d=panel();d.append(make('h2',L('小马贝のステージカラー','小马贝的舞台颜色')),make('p',L('3・7レッスンクリアと総合試験合格で舞台が成長。コインで照明を変更できます。','完成3课、7课和综合考试后舞台升级。可用金币更换灯光。')));
+ skins.forEach((v,j)=>{const own=profile.owned.includes(j),price=20*j;
+ const b=btn(v+' · '+(j===profile.skin?L('使用中','使用中'):own?L('変更','切换'):L('購入','购买')+' '+price+' COIN'),()=>{if(!own){if(profile.coins<price)return;profile.coins-=price;profile.owned.push(j)}profile.skin=j;save();renderCourse()},'skin theme'+j);b.disabled=j===profile.skin||(!own&&profile.coins<price);d.append(b)});
+ d.append(make('h2',L('初回クリアの記録','首次通关记录')));
+ for(const [n,a,b] of [['FRETBOARD',0,2],['RHYTHM',2,3],['THEORY',3,7],['SESSION',7,10]])d.append(make('p',n+'   '+lessons.slice(a,b).filter((_,i)=>mastery[a+i]).length+' / '+(b-a)));
+ d.append(btn(L('成長カードを保存','保存成长卡'),()=>saveCard(rankName(),'BASS SHOW QUEST',xp()+' XP',completed()+' / 10   ·   '+stage())));return
+ }
+ if(courseScreen==='lesson'){
+ const l=lessons[selected];host.append(make('p',label6(unit(selected)),'eyebrow'),make('h1',L('レッスン ','第 ')+(selected+1)+'   '+title(selected)));
+ const d=panel();lesson7(d,again);
+ if([0,1,3,4,5,6,8,9].includes(selected))d.append(btn(L('指板で自由練習','指板自由练习'),()=>{track=selected<2?'note':'tone';level=selected>=6?'pro':'basic';start('practice')}));
+ else {let a=make('a',L('リズムゲームで実践','节奏游戏'),'plain');a.href='https://bassshow.rocks/Rhythm.html';a.target='_blank';a.rel='noopener';d.append(a)}
+ return
+ }
+ const s=session,m=s.mode,total=s.keys.length;host.append(make('h1',names[m]));
+ const d=panel();
+ if(courseScreen==='result'){
+ const pass=s.score===total;
+ d.append(make('b',s.score+' / '+total+(m==='diag'?'':pass?'   CLEAR':'   TRY AGAIN'),'chapterResult'));
+ if(s.gain||s.firstClear)d.append(make('h2',(s.firstClear?'+100 XP   ':'')+'+'+s.gain+' COIN'));
+ if(m==='diag'){d.append(make('p',L('おすすめのレッスン','推荐章节')+' · '+title(profile.target)),btn(L('ここから学ぶ','开始学习'),()=>openLesson(profile.target),'cta'))}
+ if(m==='boss'&&pass)d.append(make('h2','★ HEADLINER'),btn(L('小马贝の部屋','小马贝的小屋'),()=>goCourse('room')));
+ if(pass&&m==='chapter'&&[2,6,9].includes(selected))d.append(btn('♫ EAR LIVE · '+earSets()[unit(selected)][0],()=>enterEar(unit(selected)),'earGate'));
+ if(pass&&m==='chapter')d.append(btn(completed()===10?'BOSS LIVE':L('次のレッスンへ','下一章'),completed()===10?boss:()=>openLesson(current()),'cta'));
+ if(!pass){d.append(btn(L('間違えた問題だけ復習','仅复习本次错题'),()=>round('review',s.wrong.slice()),'cta'));
+ if(m==='chapter')d.append(btn(L('図解を見直す','重看图解'),()=>openLesson(selected)))}
+ if(m==='review')d.append(make('p',L('復習ではXPは増えません。3問に挑戦してXPを獲得しよう。','复习不计通关。完成章节挑战可获得XP。')),btn(L('復習したレッスンを開く','查看复习章节'),()=>openLesson(chapterOf(s.keys[0]))));
+ if(m!=='review')d.append(btn(L('再挑戦','再挑战'),{chapter:again,daily,boss,diag}[m]));
+ d.append(btn(L('結果画像を保存','保存成绩卡'),()=>saveCard(rankName(),names[m],s.score+' / '+total,xp()+' XP')));host.append(hero());return
+ }
+ const k=s.keys[s.index],q=Q(k),i=chapterOf(k);
+ d.append(make('small',(s.index+1)+' / '+total+'      ·      '+(s.combo||0)+' COMBO','eyebrow'),make('h2',L(...q)));
+ const opts=make('div',undefined,'answers');d.append(opts);
+ for(const value of s.options[s.index]){
+ const b=btn(word(value),()=>{
+ if(s.answer!==null)return;s.answer=value;
+ verdict7(value===q[2]);if(value===q[2]){s.combo=(s.combo||0)+1;s.score++;profile.miss=profile.miss.filter(x=>x!==k)}else{s.combo=0;s.wrong.push(k);if(!profile.miss.includes(k))profile.miss.push(k)}
+ save();renderCourse()
+ },'cta alt');b.disabled=s.answer!==null;
+ if(b.disabled&&value===q[2])b.classList.add('answerRight');else if(value===s.answer)b.classList.add('answerWrong');opts.append(b)
+ }
+ if(s.answer!==null){
+ const ok=s.answer===q[2];
+ d.append(make('strong',ok?L('正解！','正确！'):L('正解は ','正确答案 ')+word(q[2])),make('p',L(...reasons[k]),'reading'));
+ if(!ok)d.append(lessonDiagram(i),control(L('該当レベルを復習（クイズを終了）','复习对应等级（结束测验）'),()=>{selected=i;page7=Math.max(0,steps7.findIndex(x=>x[0]===k)-i*3);answer7=null;goCourse('lesson')},'plain'));
+ d.append(btn(s.index+1===total?L('結果を見る','查看结果'):L('次へ','继续'),()=>{
+ if(s.answer===null)return;s.index++;s.answer=null;
+ if(s.index<total){goCourse('quiz');return}
+ train6();if(m==='diag')profile.target=s.wrong.length?chapterOf(s.wrong[0]):9;
+ if(s.score===total){
+ if(m==='chapter'){delete profile.target;if(!mastery[selected]){mastery[selected]=true;data.mastery=mastery;s.firstClear=true;s.gain=20}}
+ if(m==='daily'&&profile.day!==today()){profile.day=today();s.gain=10}
+ if(m==='boss'&&!profile.boss){profile.boss=true;s.gain=50}
+ profile.coins+=s.gain
+ }
+ save();goCourse('result')
+ },'cta'))
+ }
+}
+function shuffle(values){
+  for(let i=values.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [values[i],values[j]]=[values[j],values[i]];
+  }
+  return values;
+}
+let libraryRoot=0,libraryType="maj";
+function renderLibrary(host){
+  const card=make("div",undefined,"panel");
+  card.append(make("h1",courseText("コード図鑑","和弦图鉴","Chord library")));
+  const inputs=make("div",undefined,"coursebar");
+  function selector(entries,label,value,change){
+    const wrap=make("label",label+" ");
+    const select=make("select");
+    entries.forEach(([key,name])=>{const option=make("option",name);option.value=key;select.append(option)});
+    select.value=value;
+    select.onchange=()=>{change(select.value);renderCourse()};
+    wrap.append(select);
+    return wrap;
+  }
+  inputs.append(selector(ROOTS.map((n,i)=>[i,n]),courseText("根音","根音","Root"),libraryRoot,x=>libraryRoot=Number(x)),
+    selector(Object.entries(CHORDS).map(([k,v])=>[k,v.suffix||"major"]),courseText("種類","种类","Type"),libraryType,x=>libraryType=x));
+  card.append(inputs);
+  const tuning=make("div",undefined,"coursebar");
+  for(const count of [4,5])tuning.append(control(count+courseText("弦","弦"," strings")+(strings===count?" ✓":""),()=>{strings=count;save();renderCourse()},"plain"));
+  card.append(tuning,make("h2",ROOTS[libraryRoot]+CHORDS[libraryType].suffix));
+  const entries=CHORDS[libraryType].degrees.map(([tag,interval])=>{
+    const pitch=(libraryRoot+interval)%12;
+    return {tag,pitch,note:spell(libraryRoot,tag,pitch)};
+  });
+  card.append(make("p",entries.map(e=>degree(e.tag)+"  "+e.note).join("   /   "),"reading"));
+  const chart=make("table",undefined,"chordchart");
+  const first=make("tr");first.append(make("th",courseText("弦","弦","String")));
+  for(let f=0;f<=12;f++)first.append(make("th",f));
+  chart.append(first);
+  for(let s=0;s<strings;s++){
+    const row=make("tr");row.append(make("th",STR[strings][s]));
+    for(let f=0;f<=12;f++){
+      const e=entries.find(x=>x.pitch===(TUNE[strings][s]+f)%12);
+      row.append(make("td",e?.note||"·",e?.tag==="R"?"root":e?"tone":""));
+    }
+    chart.append(row);
+  }
+  const scroll=make("div",undefined,"chartwrap");scroll.append(chart);card.append(scroll);
+  card.append(control(courseText("同じ種類を別のルートで練習","换根音练习同类和弦","Practice this chord type across roots"),()=>{
+    track="tone";data.track=track;level=libraryType==="maj"||libraryType==="min"?"basic":"pro";
+    start("review",undefined,entries.map(e=>libraryType+":"+e.tag));
+  },"cta"));
+  host.append(card);
+}
+async function saveCard(label,title,score,footer){
+  const canvas=make("canvas");
+  canvas.width=860;canvas.height=1040;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#101018";ctx.fillRect(0,0,860,1040);
+  ctx.strokeStyle="#ff653c";ctx.lineWidth=5;ctx.strokeRect(26,26,808,988);
+  const img=new Image();img.src=label==="BASS IQ"?"quest-v08/iq.webp":"quest-v08/hero.webp";await img.decode();
+  const scale=Math.min(330/img.width,330/img.height);
+  ctx.drawImage(img,430-img.width*scale/2,202,img.width*scale,img.height*scale);
+  ctx.textAlign="center";
+  function print(line,y,size,color){ctx.fillStyle=color;ctx.font="bold "+size+"px system-ui, sans-serif";ctx.fillText(line,430,y,740)}
+  print("BASS SHOW",103,42,"#ff653c");
+  print(label,163,29,"#ffbf53");
+  print(title,602,44,"#ffffff");
+  print(score,745,100,"#ffbf53");
+  print(footer,842,34,"#fff");
+  print("bassshow.rocks/quest.html",955,25,"#acabb8");
+  canvas.toBlob(blob=>{
+    if(!blob)return;
+    const a=make("a");a.href=URL.createObjectURL(blob);a.download="BASS_SHOW_Quest.png";
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  },"image/png");
+}
+$("learnbtn").onclick=()=>goCourse("map");
+$("librarybtn").onclick=()=>goCourse("library");
+$("freebtn").onclick=()=>{show("home");renderHome()};
+$("savecard").onclick=()=>saveCard(trackName(last.track),rankFor(last),last.score+" PT",last.correct+"/10");
+refreshBrand();
+
+translate();
+goCourse("map");
+</script></body></html>
