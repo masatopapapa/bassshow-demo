@@ -239,11 +239,10 @@ var GAMES = [
   {
     id:"quest",
     category:"training",
-    entry:"quest.html",
-    status:"live",
+    status:"coming",
     thumbImg:"quest-v08/hero.webp",
     title:{zh:"贝斯冒险",ja:"ベーシストクエスト",en:"Bassist Quest"},
-    desc:{zh:"从认识贝斯开始，挑战50级课程和听音游戏",ja:"ベース入門から全50レベルと耳トレに挑戦",en:"50 levels and ear training · Lessons in Japanese and Chinese"}
+    desc:{zh:"从第一声低音开始，开启贝斯冒险",ja:"ベースの基礎から耳トレまで、冒険しながら学ぼう",en:"Bass fundamentals and ear training · Lessons in Japanese and Chinese"}
   },
   {
     id:"hearing",
@@ -368,8 +367,8 @@ function renderGameCard(game, lang){
   var cls = "card " + (isLive ? "live" : "coming") + (game.teaser ? " reaction-teaser" : "");
   var tag = isLive ? "a" : "div";
   var overlay = isLive ? "" :
-    '<div class="coming-overlay"><span>' + (game.teaser ? 'Coming Soon' : I18N[lang].coming) + '</span></div>';
-  return '<' + tag + ' class="' + cls + '"' + (isLive ? ' href="' + (game.id === "quest" ? game.entry + "?lang=" + lang : game.entry) + '"' : '') + '>' +
+    '<div class="coming-overlay"><span>' + (game.teaser || game.id === "quest" ? 'Coming Soon' : I18N[lang].coming) + '</span></div>';
+  return '<' + tag + ' class="' + cls + '"' + (isLive ? ' href="' + game.entry + '"' : '') + '>' +
            '<span class="badge">' + badge + '</span>' +
            '<div class="thumb">' +
              '<img src="' + game.thumbImg + '" alt="' + t + '">' +
